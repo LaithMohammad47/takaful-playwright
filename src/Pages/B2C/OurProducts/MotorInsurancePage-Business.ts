@@ -8,7 +8,7 @@ export class BusinessMotorInsurance extends PageBase {
   public readonly emailAddress: Locator;
   public readonly agentCode_Optional: Locator;
   public readonly policyStartDateCalendarIcon: Locator;
-  public readonly policyStartDateCalendarDayOption: Locator;
+  public readonly policyStartDateCalendarDayField: Locator;
   public readonly yesButton: Locator;
   public readonly noButton: Locator;
   public readonly zatchaVatNumber: Locator;
@@ -33,7 +33,7 @@ export class BusinessMotorInsurance extends PageBase {
     this.policyStartDateCalendarIcon = this.page.locator(
       "//span[@class='mat-mdc-button-touch-target']",
     );
-    this.policyStartDateCalendarDayOption = this.page.locator("//span[text()=10]");
+    this.policyStartDateCalendarDayField = this.page.getByPlaceholder("DD-MM-YYYY");
     this.yesButton = this.page.locator("//label[text()=' Yes ']");
     this.noButton = this.page.locator("//label[text()=' No ']");
     this.zatchaVatNumber = this.page.locator("//input[@placeholder='xxxxxxxxxxxxxxx']");
@@ -41,7 +41,33 @@ export class BusinessMotorInsurance extends PageBase {
     this.acceptAndProceedButton = this.page.locator("//button[@type='submit']");
   }
 
-  async fillingMotorInsuranceFormForBusiness() {
-    await this.setText(this.crNumber, "15151515");
+  async fillingMotorInsuranceFormForBusiness(
+    CR: string,
+    NationalIdIqamaNumber: string,
+    mobileNumber: string,
+    emailAddress: string,
+    VAT: string,
+  ) {
+    await this.setText(this.crNumber, CR);
+    await this.setText(this.nationalID_Iqama, NationalIdIqamaNumber);
+    await this.setText(this.mobileNumber, mobileNumber);
+    await this.setText(this.emailAddress, emailAddress);
+    await this.setText(this.zatchaVatNumber, VAT);
+  }
+  async handlingThePolicyHolderField() {
+    const date = new Date();
+    date.setDate(date.getDate() + 1); // <-- always tomorrow
+
+    const day = String(date.getDate()).padStart(2, "0");
+    const month = String(date.getMonth() + 1).padStart(2, "0"); // month is 0-based
+    const year = date.getFullYear();
+
+    const formattedDate = `${day}-${month}-${year}`;
+
+    await this.setText(this.policyStartDateCalendarDayField, formattedDate);
+  }
+
+  async clickOnAcceptAndProceedButton() {
+    await this.clickButton(this.acceptAndProceedButton);
   }
 }

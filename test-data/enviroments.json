@@ -10,6 +10,11 @@
     "lang": "en"
   },
   "uat1": {
+    "baseUrl": "https://dcp-sit-oci.alrajhitakaful.com/en",
+    "timeout": 30000,
+    "lang": "en"
+  },
+  "uat2": {
     "baseUrl": "https://dcp-uat-oci.alrajhitakaful.com/en",
     "timeout": 30000,
     "lang": "en"

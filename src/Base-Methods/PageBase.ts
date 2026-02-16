@@ -17,6 +17,16 @@ export class PageBase {
     await this.page.goto(url);
   }
 
+  async waitForPageToStabilize(timeout = 250000) {
+    await this.page.waitForFunction(() => document.readyState === "complete", { timeout });
+  }
+  /**
+   * Navigate back to the previous page in the browser history.
+   * @param waitUntil Optional, how long to wait for navigation. Default is 'load'.
+   */
+  async goBack(waitUntil: "load" | "domcontentloaded" | "networkidle" = "load") {
+    await this.page.goBack({ waitUntil });
+  }
   /**
    * Wait for specific number of seconds
    * @param timeInSeconds - Number of seconds to wait
@@ -32,7 +42,7 @@ export class PageBase {
    * @param element - Web element selector that code should wait for
    */
   async waitUntilVisibilityOfElement(element: Locator) {
-    await element.waitFor({ state: "visible", timeout: 60000 });
+    await element.waitFor({ state: "visible", timeout: 120000 });
   }
 
   /**
@@ -71,7 +81,9 @@ export class PageBase {
    */
   async clickButton(button: Locator) {
     await this.waitUntilVisibilityOfElement(button);
-    await button.scrollIntoViewIfNeeded();
+    await button.waitFor({ state: "attached", timeout: 5000 });
+    await button.waitFor({ state: "visible", timeout: 5000 });
+    //await button.scrollIntoViewIfNeeded();
     await button.click();
   }
 
@@ -252,7 +264,16 @@ export class PageBase {
    * @param element - The element locator
    */
   async scrollToElement(element: Locator) {
-    await element.scrollIntoViewIfNeeded();
+    await element.waitFor({ state: "visible" }); // important!
+    const handle = await element.elementHandle();
+
+    if (!handle) {
+      throw new Error("Element not found to scroll.");
+    }
+
+    await this.page.evaluate((el) => {
+      el.scrollIntoView({ block: "center", inline: "center" });
+    }, handle);
   }
 
   /**

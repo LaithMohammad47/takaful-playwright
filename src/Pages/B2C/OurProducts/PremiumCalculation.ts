@@ -3,65 +3,121 @@ import { PageBase } from "src/Base-Methods/PageBase.js";
 
 export class Premium_calculation extends PageBase {
   public readonly comprehensiveInsuranceContainer: Locator;
-  public readonly addAddOns: Locator;
+  public readonly addAddOnsSection: Locator;
   public readonly roadSideAssistancePlusContainer: Locator;
-  public readonly addNewDriverButton: Locator;
-  public readonly nationalId_IqamaId: Locator;
+  public readonly addNewDriverSection: Locator;
+  public readonly nationalId_IqamaIdField: Locator;
   public readonly dateOfBirth: Locator;
   public readonly addDriverButton: Locator;
+  public readonly selectCarButton: Locator;
   public readonly proceedButton: Locator;
-
+  public readonly smartInsuranceContainer: Locator;
+  public readonly smartInsurancePremiumValue: Locator;
+  public readonly VAT_value: Locator;
+  public readonly TotalPremium: Locator;
+  public readonly roadSideAssistancePlus: Locator;
+  public readonly totalPremiumAfterAllTheCalculations: Locator;
   constructor(page: Page) {
     super(page);
+    this.totalPremiumAfterAllTheCalculations = this.page.locator(
+      "(//h3[text()=' Total Premium ']//following::div[1])[1]",
+    );
+    this.roadSideAssistancePlus = this.page.locator(
+      "(//div[text()='Road Side Assistance Plus']//following::div[1])[1]",
+    );
+    this.TotalPremium = this.page.locator(
+      "(//h3[contains(text(),'Total Premium')]//following::div[1])[1]",
+    );
+    this.VAT_value = this.page.locator("(//div[contains(text(),'VAT')]//following::div[1])[1]");
+    this.smartInsurancePremiumValue = this.page.locator(
+      "((//section[@class='wafi-smart-icon'])[2]//following::h3)[1]",
+    );
+    this.smartInsuranceContainer = this.page.locator("(//h2[text()=' Smart Insurance '])[2]");
     this.comprehensiveInsuranceContainer = this.page.locator(
       "(//h2[text()=' Comprehensive Insurance '])[2]",
     );
     this.roadSideAssistancePlusContainer = this.page.locator(
       "//h2[text()=' Road Side Assistance Plus ' and @class='text-capitalize mt-2 color-main-dark-blue font-size-24 font-weight-700 ng-star-inserted']",
     );
-    this.nationalId_IqamaId = this.page.getByPlaceholder("National ID / Iqama ID");
-    this.addNewDriverButton = this.page.locator("//p[text()=' Add New Driver ']");
+    this.nationalId_IqamaIdField = this.page.getByPlaceholder("National ID / Iqama ID");
     this.dateOfBirth = this.page.locator("//input[@name='dateOfBirth']");
     this.addDriverButton = this.page.locator("//span[text()='Add Driver']");
-    this.addAddOns = this.page.locator("//p[text()=' Add Addons ']");
-    this.proceedButton = this.page.locator(
-      "//button[@class='d-flex gap-2 align-items-center text-capitalize md primary w-100 color-white background-main-light-blue']//span",
+    this.addAddOnsSection = this.page.locator("//p[text()=' Add Addons ']");
+    this.addNewDriverSection = this.page.locator("//p[text()=' Add New Driver ']");
+
+    this.selectCarButton = this.page.locator(
+      "(//p[text()=' Select Vehicle ']//following::span)[1]",
     );
+    this.proceedButton = this.page.locator("//span[text()='Proceed']");
   }
 
   async ClickOnComprehensiveInsurance() {
     await this.page.waitForURL("**/motor-individual-quotation-stepper/premium-calculation", {
       timeout: 30000,
     });
-    await this.page.waitForTimeout(8000);
-    await this.page.waitForLoadState("load");
-    await this.page.waitForSelector(".spinner, .loader, .overlay, .ngx-spinner", {
-      state: "detached",
-      timeout: 30000,
-    });
-    // await this.comprehensiveInsuranceContainer.waitFor({ state: "visible", timeout: 20000 });
-    //await expect(this.comprehensiveInsuranceContainer).toBeEnabled({ timeout: 1200000 });
-    //await this.clickButton(this.comprehensiveInsuranceContainer);
+    await this.clickButton(this.comprehensiveInsuranceContainer);
+  }
+
+  async ClickOnSmartInsurance() {
+    await this.clickButton(this.smartInsuranceContainer);
   }
   async Add_AddOns() {
-    await this.addAddOns.waitFor({ state: "visible", timeout: 20000 });
-
-    await expect(this.addAddOns).toBeVisible({ timeout: 50000 });
-    await expect(this.roadSideAssistancePlusContainer).toBeVisible({ timeout: 1200000 });
-
-    await this.clickButton(this.addAddOns);
+    await this.addAddOnsSection.waitFor({ state: "visible" });
+    await this.scrollToElement(this.addAddOnsSection);
+    await this.addAddOnsSection.waitFor({ state: "visible" });
+    await this.roadSideAssistancePlusContainer.waitFor({ state: "visible" });
     await this.clickButton(this.roadSideAssistancePlusContainer);
+    await this.waitForSeconds(0.5);
   }
-  async clickOnAddNewDriver() {
-    await this.clickButton(this.addNewDriverButton);
+  async seclectAndclickOnAddNewDriver() {
+    await this.addNewDriverSection.waitFor({ state: "visible" });
+    await this.clickButton(this.addNewDriverSection);
+    await this.selectCarButton.waitFor({ state: "visible" });
+    await this.selectCarButton.click({ force: true });
   }
 
-  async fillDriverInfo() {
-    await this.setText(this.nationalId_IqamaId, "1058427442");
-    await this.setText(this.dateOfBirth, "07-11-1985");
+  async fillDriverInfo(nationalId_IqamaId: string, AddDriverDOB: string) {
+    await this.scrollToTop();
+    await this.setText(this.nationalId_IqamaIdField, nationalId_IqamaId);
+    await this.setText(this.dateOfBirth, AddDriverDOB);
   }
   async clickOnAddDriverButton() {
     await this.clickButton(this.addDriverButton);
+    await this.scrollToTop();
+  }
+  async handlingThePremiumValueForSmartInsurance() {
+    const value = await this.getText(this.smartInsurancePremiumValue);
+    console.log(value);
+    this.clickOnProceedButton();
+
+    const value1 = await this.getText(this.roadSideAssistancePlus);
+    console.log(value1);
+
+    const value2 = await this.getText(this.VAT_value);
+    console.log(value2);
+
+    const value3 = await this.getText(this.TotalPremium);
+    console.log(value3);
+
+    const value4 = await this.getText(this.totalPremiumAfterAllTheCalculations);
+    console.log(value4);
+
+    const amount0 = Number(value.replace(/,/g, "").replace(/[^0-9.]/g, ""));
+    const amount1 = Number(value1.replace(/,/g, "").replace(/[^0-9.]/g, ""));
+    const amount2 = Number(value2.replace(/,/g, "").replace(/[^0-9.]/g, ""));
+    const amount3 = Number(value3.replace(/,/g, "").replace(/[^0-9.]/g, ""));
+    const amount4 = Number(value4.replace(/,/g, "").replace(/[^0-9.]/g, ""));
+
+    const sum = Number((amount0 + amount1 + amount2).toFixed(2));
+
+    console.log("amount0:", amount0);
+    console.log("amount1:", amount1);
+    console.log("amount2:", amount2);
+    console.log("amount3:", amount3);
+    console.log("amount4:", amount4);
+    console.log("sum:", sum);
+
+    expect(sum).toBe(amount3);
   }
 
   async clickOnProceedButton() {

@@ -84,7 +84,7 @@ async function getAccessToken(
 }
 
 // 3) GET Master OTP
-async function getOtpFromApi(
+export async function getOtpFromApi(
   request: {
     get: (arg0: string, arg1: { headers: { Authorization: string; Accept: string } }) => any;
   },
@@ -110,13 +110,9 @@ async function getOtpFromApi(
 }
 
 // 4) Full Flow
-async function fetchOtpFlow(request: any) {
+export async function fetchOtpFlow(request: any) {
   const code = await getAuthorizationCode(request);
   const token = await getAccessToken(request, code);
   const otp = await getOtpFromApi(request, token);
   return otp;
 }
-
-module.exports = {
-  fetchOtpFlow,
-};

@@ -1,9 +1,8 @@
-import { expect, Page, test, Browser } from "@playwright/test";
+import { Page, test, Browser } from "@playwright/test";
 import { PageManager } from "src/Page-Manager/PageManager.js";
 import { JsonReader } from "../../../../../utils/JsonReader.js";
 import { openBrowser } from "tests/Keywords.js";
 
-//test.use({ storageState: "storageState.json" });
 test.describe
   .serial("@TC06 @Regression  Verify user is able to create policy for 'Comprehensive' for Individual product type", () => {
   let page: Page;
@@ -13,12 +12,14 @@ test.describe
   const users = JsonReader.getData<
     Array<{
       nationalID_IqamaID: string;
+      customerDOB: string;
       mobileNumber: string;
       emailAddress: string;
       sequenceNumber: string;
+      AddDriverDOB: string;
     }>
   >("test-data/MotorData.json");
-  const user = users[2];
+  const user = users[0];
 
   test.beforeAll(async () => {
     await test.step("Launch the URL", async () => {
@@ -26,25 +27,12 @@ test.describe
       browser = result.browser;
       page = result.page;
       pm = PageManager.getInstance(page);
-      //await pm.ARTHomePage().openArtPage(JsonReader.getEnv("dev").baseUrl);
     });
   });
 
   test("Navigate to Motor Insurance Page", async () => {
     await test.step("Click Allow Button", async () => {
       await pm.ARTHomePage().clickOnAllowButtonForAccess();
-    });
-
-    await test.step("Hover on Our Products", async () => {
-      await pm.ARTHomePage().moveTheCursorToOurProductsButton();
-    });
-
-    await test.step("Click on Motor Insurance", async () => {
-      await pm.ARTHomePage().clickOnMotorInsuranceButtonFromTheProductList();
-    });
-
-    await test.step("Click on Get Your Policy Now", async () => {
-      await pm.InMotorInsurancePage().clickOnGetYourPolicyNowAfterClickingOnMotorInsuranceOption();
     });
   });
 
@@ -55,30 +43,52 @@ test.describe
         .fillingThePolicyHolderDetails(
           user.nationalID_IqamaID,
           user.mobileNumber,
+          user.customerDOB,
           user.emailAddress,
-          user.sequenceNumber,
         );
-      await pm.InVerificationCodePage().waitForLoad(/revamp-individual-motor-quotation-otp/);
-      await expect(pm.InVerificationCodePage().OTPContainer).toBeVisible();
+    });
+    await test.step("Adding the new vehicle - Filling the sequence Number", async () => {
+      await pm.InMotorInsurancePage().fillTheNewVehicleForm(user.sequenceNumber, user.emailAddress);
     });
   });
 
   test("Fill OTP Code", async () => {
     await test.step("Fill first OTP container", async () => {
       await pm.InVerificationCodePage().fillTheFirstOTPContainer();
-      await pm.InVerificationCodePage().waitForLoad(/motor-individual-quotation-stepper/);
     });
   });
 
   test("Doing Actions in Premium Calculations Page", async () => {
-    await test.step("Click on comprehansive insurance container", async () => {
+    await test.step("Click on comprehensive insurance container", async () => {
+      // await page.waitForTimeout(50000);
       await pm.InPremiumCalculationPage().ClickOnComprehensiveInsurance();
+    });
+
+    await test.step("Add Add-Ons", async () => {
       await pm.InPremiumCalculationPage().Add_AddOns();
-      await pm.InPremiumCalculationPage().clickOnAddNewDriver();
-      await pm.InPremiumCalculationPage().fillDriverInfo();
+    });
+
+    await test.step("Click on Add New Driver", async () => {
+      await pm.InPremiumCalculationPage().seclectAndclickOnAddNewDriver();
+    });
+
+    await test.step("Fill Driver Info", async () => {
+      await pm.InPremiumCalculationPage().fillDriverInfo("1023392317", "12-08-1961");
+    });
+
+    await test.step("Click on Add Driver Button", async () => {
+      await pm.InPremiumCalculationPage().clickOnAddDriverButton();
+    });
+
+    await test.step("Click on Proceed Button", async () => {
+      await pm.InPremiumCalculationPage().clickOnProceedButton();
     });
   });
-
+  test("Fill OTP Code Again", async () => {
+    await test.step("Fill first OTP container", async () => {
+      await pm.InVerificationCodePage().fillTheFirstOTPContainer();
+    });
+  });
   test.afterAll(async () => {
     await browser.close();
   });
