@@ -30,7 +30,8 @@ export default defineConfig({
     launchOptions: {
       args: ["--kiosk"],
     },
-    headless: !!process.env.CI,
+    //headless: !!process.env.CI,
+    headless: false,
     screenshot: "on",
     video: "on",
     ignoreHTTPSErrors: true,

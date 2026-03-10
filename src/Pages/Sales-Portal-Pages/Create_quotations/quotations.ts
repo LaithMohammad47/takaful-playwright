@@ -6,6 +6,8 @@ export class quotations extends PageBase {
   public readonly individualOption: Locator;
   public readonly motorBusinessOption: Locator;
   public readonly nationalID_IqamaNumbe: Locator;
+  public readonly selectIDType: Locator;
+  public readonly calendarTypeGregorianOption: Locator;
   public readonly emailID: Locator;
   public readonly mobile: Locator;
   public readonly birthYear: Locator;
@@ -30,16 +32,93 @@ export class quotations extends PageBase {
   public readonly thirdPartyPricePlan: Locator;
   public readonly crField: Locator;
   public readonly vatField: Locator;
-
+  public readonly lifeButton: Locator;
+  public readonly Height_CM: Locator;
+  public readonly weight_CM: Locator;
+  public readonly birthCountry: Locator;
+  public readonly birthPlace: Locator;
+  public readonly numberOfFamilyMembers: Locator;
+  public readonly OtherNationality: Locator;
+  public readonly Occupation: Locator;
+  public readonly paymentMethod: Locator;
+  public readonly directDebitOption: Locator;
+  public readonly additionalCoverage: Locator;
+  public readonly durationInYears: Locator;
+  public readonly selectAccountNumberFieldArrow: Locator;
+  public readonly accountNumberOption: Locator;
+  public readonly accountDetailsButton: Locator;
+  public readonly fileInput: Locator;
+  public readonly generateQuotations: Locator;
+  public readonly shareQuoteToCustomerButton: Locator;
+  public readonly yesButtonFromTheSendQuoteSummaryButton: Locator;
+  public readonly closeButtonFromTheSendQuoteSummaryButton: Locator;
+  public readonly draftButton: Locator;
+  public readonly _lifeButton: Locator;
+  public readonly actionsButton: Locator;
+  public readonly editQuote: Locator;
+  public readonly refrenceID: Locator;
+  public readonly submitButtonInTheOtpSection: Locator;
+  public readonly acceptButton: Locator;
+  public readonly continueToMQ: Locator;
+  public readonly alrajhiMultiAssestBalancedFundField: Locator;
+  public readonly openCalendarButton: Locator;
+  public readonly generateProposalButton: Locator;
   constructor(page: Page) {
     super(page);
 
+    this.generateProposalButton = this.page.locator("//span[text()='Generate Proposal']");
+    this.openCalendarButton = this.page.locator('//button[@aria-label="Open calendar"]');
+    this.alrajhiMultiAssestBalancedFundField = this.page.locator(
+      "(//div[contains(text(),' Al Rajhi Multi Asset Balance Fund ')]//following::input[1])[1]",
+    );
+
+    this.continueToMQ = this.page.locator("//span[text()='Continue to MQ']");
+    this.submitButtonInTheOtpSection = this.page.locator("//span[text()='Submit']");
+    this.acceptButton = this.page.locator("//span[text()='Accept']");
+    this.refrenceID = this.page.locator("(//div[text()='Reference ID']//following::span[3])[1]");
+    this.editQuote = this.page.locator("//span[text()=' Edit Quote ']");
+    this.actionsButton = this.page.locator("(//div[text()='Action']//following::img[1])[1]");
+    this.draftButton = this.page.locator("//label[text()=' Draft']");
+    this._lifeButton = this.page.locator("//label[text()=' Life']");
+
+    this.yesButtonFromTheSendQuoteSummaryButton = this.page.locator("//span[text()='Yes']");
+    this.closeButtonFromTheSendQuoteSummaryButton = this.page.locator("//span[text()='Close']");
+
+    this.shareQuoteToCustomerButton = this.page.locator("//span[text()='Share Quote To Customer']");
+    this.generateQuotations = this.page.locator("//span[text()='Generate Quotation']");
+    this.accountDetailsButton = this.page.locator("//span[text()='Get Account Details']");
+    this.selectAccountNumberFieldArrow = this.page.locator(
+      "(//mat-select[@role='combobox' and @required])[2]",
+    );
+    this.accountNumberOption = this.page.locator("(//mat-option[@tabindex='0'])[1]");
+
+    this.durationInYears = this.page.locator("//input[@data-placeholder='Duration in Years']");
+    this.additionalCoverage = this.page.locator("//span[text()='Additional Coverage']");
+    this.directDebitOption = this.page.locator("//span[text()='Direct Debit']");
+    this.paymentMethod = this.page.locator("//span[text()='Payment Method']");
+    this.Height_CM = this.page.locator('//input[@data-placeholder="Height (CM)"]');
+    this.weight_CM = this.page.locator('//input[@data-placeholder="Weight (KG)"]');
+    this.birthCountry = this.page.getByRole("combobox", { name: "Birth Country" });
+    this.OtherNationality = this.page.getByRole("combobox", { name: "Other Nationality" });
+    this.Occupation = this.page.getByRole("combobox", { name: "Occupation" });
+
+    this.birthPlace = this.page.locator('//input[@data-placeholder="Birth Place"]');
+    this.numberOfFamilyMembers = this.page.locator(
+      '//input[@data-placeholder="Number of family members"]',
+    );
+
+    this.lifeButton = this.page.locator("//div[text()=' Life ']");
     this.vatField = page.locator("//input[@minlength ='15' and @maxlength='15'] ");
     this.crField = page.locator("//input[@minlength ='10' and @maxlength='10'] ");
-
+    this.selectIDType = this.page.locator(
+      "(//div[text()=' Enter Customer Information ']//following::mat-select)[1]",
+    );
     this.smartInsuranceInfoPlanTitle = page.locator("//div[text()=' Smart Insurance ']");
     this.smartInsurancePricePlan = page.locator(
       "(//div[@class='center-align ng-star-inserted'])[1]",
+    );
+    this.calendarTypeGregorianOption = this.page.locator(
+      "//span[text()='Gregorian']//preceding::span[contains(@class,'mat-radio-outer-circle')]",
     );
     this.comprehensiveInsurancePlanTitle = page.locator(
       "//div[text()=' Comprehensive Insurance ']",
@@ -61,14 +140,14 @@ export class quotations extends PageBase {
     this.motorBusinessOption = page.locator("//div[text()=' Motor ']");
     this.individualOption = page.locator("//div[text()=' Individual ']");
 
-    this.nationalID_IqamaNumbe = page.locator("input[minlength='10'][maxlength='10']");
+    this.nationalID_IqamaNumbe = page.locator("input[minlength='1'][maxlength='10']");
     this.emailID = page.locator("input[matinput][type='email']");
     this.mobile = page.locator("input[matinput][minlength='9'][maxlength='9']");
     this.birthYear = page.locator("input[matinput][role='combobox'][minlength='4'][maxlength='4']");
     this.birthMonth = page.locator(
       "(//input[@matinput and @role='combobox' and @aria-autocomplete='list'])[2]",
     );
-    this.verifyButton = page.locator("//span[text()='VERIFY']");
+    this.verifyButton = page.locator("//span[text()='Verify']");
 
     this.policyStartDate = page.locator("input[matinput][data-mat-calendar]");
     this.nextButton = page.locator("//span[text()='Next' and @class='mat-button-wrapper']");
@@ -79,6 +158,110 @@ export class quotations extends PageBase {
       "//input[@maxlength='10' and @data-placeholder='Sequence Number']",
     );
     this.addTheVehicleInformationButton = page.locator("//span[text()='Add']");
+    this.fileInput = this.page.locator('input[type="file"][name="myfile"]');
+  }
+
+  async clickOnGenerateProposalButton() {
+    await this.clickButton(this.generateProposalButton);
+    await this.clickButton(this.closeButtonFromTheSendQuoteSummaryButton);
+  }
+
+  async handlingTheContinueToMQ() {
+    await this.navigateToPage("https://uat-sp.alrajhitakaful.com/life-web/home/quote-list");
+    await this.clickButton(this.draftButton);
+    await this.clickButton(this.actionsButton);
+    await this.clickButton(this.editQuote);
+    await this.clickButton(this.continueToMQ);
+  }
+
+  async handlingTheEmailOutLook() {
+    const valueOfTheRefID = await this.getText(this.refrenceID);
+    const acceptFlowURL = `https://uat-sp.alrajhitakaful.com/life-ca/home/otp/${valueOfTheRefID}?lang=en&flow=mdf`;
+    await this.navigateToPage(acceptFlowURL);
+  }
+  async handlingTheNosOptions() {
+    const noButtons = this.page.locator("//span[text()=' No ']");
+    const count = await noButtons.count();
+    for (let i = 0; i < count; i++) {
+      await noButtons.nth(i).click();
+      if (i === 17) {
+        await this.page.keyboard.press("Tab");
+        await this.page.keyboard.press("Space");
+      }
+    }
+    await this.clickButton(this.submitButtonInTheOtpSection);
+  }
+  async handlingTheAdditionalDetailsPage() {
+    await this.setText(this.alrajhiMultiAssestBalancedFundField, "100");
+    await this.clickButton(this.openCalendarButton);
+
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    const tomorrowDay = tomorrow.getDate();
+
+    const tomorrowXpath = `//div[text()=" ${tomorrowDay} "]`;
+    await this.clickButton(this.page.locator(tomorrowXpath));
+  }
+
+  async clickOnSubmitButton() {
+    await this.page.locator(".spin-loader").waitFor({ state: "hidden" });
+    await this.clickButton(this.submitButtonInTheOtpSection);
+  }
+  async handlingTheAcceptActions() {
+    await this.clickButton(this.acceptButton);
+    await this.clickButton(this.yesButtonFromTheSendQuoteSummaryButton);
+    await this.clickButton(this.closeButtonFromTheSendQuoteSummaryButton);
+  }
+  async handlingTheActionsSection() {
+    await this.clickButton(this.actionsButton);
+    await this.clickButton(this.editQuote);
+  }
+  async clickOnDraftButton() {
+    await this.clickButton(this.draftButton);
+  }
+  async clickOn_LifeButton() {
+    await this.clickButton(this._lifeButton);
+  }
+  async clickOnShareQuoteToCustomerButton() {
+    await this.clickButton(this.shareQuoteToCustomerButton);
+    await this.clickButton(this.yesButtonFromTheSendQuoteSummaryButton);
+    await this.clickButton(this.closeButtonFromTheSendQuoteSummaryButton);
+  }
+
+  async clickOnGenerateQuotation() {
+    await this.clickButton(this.generateQuotations);
+  }
+  async fillThePolicyDetailsSection() {
+    await this.scrollToBottom();
+    await this.clickButton(this.paymentMethod);
+    await this.clickButton(this.directDebitOption);
+    await this.setText(this.durationInYears, "7");
+  }
+  async fillTheBankDetails() {
+    await this.clickButton(this.selectAccountNumberFieldArrow);
+    await this.clickButton(this.accountNumberOption);
+    await this.clickButton(this.accountDetailsButton);
+  }
+  async handlingTheUploadDriectDebitMandateDocument() {
+    const filePath =
+      "C:\\Users\\laith.mohammad\\OneDrive - Ejada Systems Company\\Desktop\\Screenshot 2026-03-01 113023.png";
+    await this.fileInput.setInputFiles(filePath);
+  }
+  async fillThePersonalDetailsSection() {
+    await this.setText(this.Height_CM, "120");
+    await this.setText(this.weight_CM, "111");
+    await this.clickButton(this.birthCountry);
+    await this.birthCountry.pressSequentially("AFGANISTAN");
+    await this.setText(this.birthPlace, "AFGANISTAN");
+    await this.setText(this.numberOfFamilyMembers, "5");
+  }
+
+  async fillTheOtherDetails() {
+    await this.clickButton(this.OtherNationality);
+    await this.OtherNationality.pressSequentially("AFGANISTAN");
+
+    await this.clickButton(this.Occupation);
+    await this.Occupation.pressSequentially("Abattoir Inspector");
   }
 
   private async clickElement(locator: Locator) {
@@ -99,6 +282,10 @@ export class quotations extends PageBase {
     await this.fillField(this.crField, CR);
   }
 
+  async clickOnLifeButton() {
+    await this.clickButton(this.lifeButton);
+  }
+
   async checkThePlansCoverage() {
     await this.assertVisible(
       this.smartInsuranceInfoPlanTitle,
@@ -117,6 +304,24 @@ export class quotations extends PageBase {
     expect(thirdPartyCoverage).toBeTruthy();
 
     await this.page.locator("(//span[text()='Select'])[1]").click();
+  }
+
+  async fillTheCustomerInformationUpdateMethod(
+    nationalID: string,
+    emailID: string,
+    mobileNumber: string,
+    birthYear: string,
+    birthMonth: string,
+  ) {
+    await this.setText(this.nationalID_IqamaNumbe, nationalID);
+    await this.setText(this.emailID, emailID);
+    await this.setText(this.mobile, mobileNumber);
+    await this.clickButton(this.calendarTypeGregorianOption);
+    await this.page.keyboard.press("Tab");
+    await this.setText(this.birthYear, birthYear);
+    await this.page.keyboard.press("Tab");
+
+    await this.setText(this.birthMonth, birthMonth);
   }
 
   async clickOnSME() {
@@ -210,5 +415,9 @@ export class quotations extends PageBase {
 
   async clickOnContinueButton() {
     await this.clickElement(this.continueButton);
+  }
+
+  async clickOnVerifyButton() {
+    await this.clickButton(this.verifyButton);
   }
 }

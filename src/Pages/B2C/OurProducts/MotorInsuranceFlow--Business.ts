@@ -14,6 +14,8 @@ export class BusinessMotorInsuranceProceedFlow extends PageBase {
   public readonly bulkUploadButton: Locator;
   public readonly downloadBulkUploadButton: Locator;
   public readonly thirdPartyInsuranceRadioButton: Locator;
+  public readonly comprehensiveInsuranceRadioButton: Locator;
+
   public readonly roadSideAssistanceBasic: Locator;
   public readonly nationalID_IqamaIdDriverSection: Locator;
   public readonly dateOfBirthDriverSection: Locator;
@@ -80,8 +82,9 @@ export class BusinessMotorInsuranceProceedFlow extends PageBase {
     this.bulkUploadButton = this.page.locator("//h3[text()='Bulk Upload']");
     this.downloadBulkUploadButton = this.page.locator("//a[text()=' Download from here ']");
 
-    this.thirdPartyInsuranceRadioButton = this.page.locator(
-      "(//span[text()='Third-Party Insurance']//following::input[1])[1]",
+    this.thirdPartyInsuranceRadioButton = this.page.locator("(//input[contains(@id,'radio')])[2]");
+    this.comprehensiveInsuranceRadioButton = this.page.locator(
+      "(//input[contains(@id,'radio')])[1]",
     );
     this.roadSideAssistanceBasic = this.page.locator(
       "(//h2[text()=' Road Side Assistance Basic  '])[3]",

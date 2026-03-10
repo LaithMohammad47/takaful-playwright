@@ -32,7 +32,10 @@ export async function openBrowser(
       throw new Error("Browser not supported");
   }
 
-  const context = await browser.newContext();
+  const context = await browser.newContext({
+    viewport: { width: 1280, height: 720 },
+    recordVideo: { dir: "test-videos/", size: { width: 1280, height: 720 } },
+  });
   const page = await context.newPage();
 
   await page.goto(url);

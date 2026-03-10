@@ -9,6 +9,8 @@ export class BusinessMotorInsurance extends PageBase {
   public readonly agentCode_Optional: Locator;
   public readonly policyStartDateCalendarIcon: Locator;
   public readonly policyStartDateCalendarDayField: Locator;
+  public readonly policyStartDateCalendarDayFieldForHealth: Locator;
+
   public readonly yesButton: Locator;
   public readonly noButton: Locator;
   public readonly zatchaVatNumber: Locator;
@@ -34,6 +36,8 @@ export class BusinessMotorInsurance extends PageBase {
       "//span[@class='mat-mdc-button-touch-target']",
     );
     this.policyStartDateCalendarDayField = this.page.getByPlaceholder("DD-MM-YYYY");
+    this.policyStartDateCalendarDayFieldForHealth = this.page.getByPlaceholder("DD - MM - YYYY");
+
     this.yesButton = this.page.locator("//label[text()=' Yes ']");
     this.noButton = this.page.locator("//label[text()=' No ']");
     this.zatchaVatNumber = this.page.locator("//input[@placeholder='xxxxxxxxxxxxxxx']");
@@ -65,6 +69,18 @@ export class BusinessMotorInsurance extends PageBase {
     const formattedDate = `${day}-${month}-${year}`;
 
     await this.setText(this.policyStartDateCalendarDayField, formattedDate);
+  }
+  async handlingThePolicyHolderFieldForHealth() {
+    const date = new Date();
+    date.setDate(date.getDate() + 1); // <-- always tomorrow
+
+    const day = String(date.getDate()).padStart(2, "0");
+    const month = String(date.getMonth() + 1).padStart(2, "0"); // month is 0-based
+    const year = date.getFullYear();
+
+    const formattedDate = `${day}-${month}-${year}`;
+
+    await this.setText(this.policyStartDateCalendarDayFieldForHealth, formattedDate);
   }
 
   async clickOnAcceptAndProceedButton() {

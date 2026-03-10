@@ -33,11 +33,15 @@ export class MotorInsurancePage extends PageBase {
   public readonly customNumberFiled: Locator;
   public readonly manufactureYear: Locator;
   public readonly searchField: Locator;
-  //public readonly searchFieldOption: Locator;
+  public readonly unifiedNumber: Locator;
+  public readonly vatField: Locator;
 
   constructor(page: Page) {
     super(page);
-    // this.searchFieldOption = this.page.locator(".dropdown-menu.show").locator("");
+
+    this.unifiedNumber = this.page.locator("//input[@placeholder='Unified Number']");
+
+    this.vatField = this.page.getByPlaceholder("3XXXXXXXXXXXXX3");
     this.searchField = this.page.locator(
       "//input[@class='dropdown-search-input w-100 border-1px-text-light-gray ps-3 py-2a transition ng-valid ng-star-inserted ng-dirty ng-touched']",
     );
@@ -118,16 +122,39 @@ export class MotorInsurancePage extends PageBase {
     nationalID_IqamaID: string,
     mobileNumber: string,
     customerDOB: string,
-    emailAddress: string,
+    // emailAddress: string,
   ) {
     await this.setText(this.nationalID_IqamaIDField, nationalID_IqamaID);
     await this.setText(this.dateOfBirthField, customerDOB);
     await this.setText(this.mobileNumberField, mobileNumber);
-    await this.setText(this.emailAddressField, emailAddress);
+    // await this.setText(this.emailAddressField, emailAddress);
     await this.page.keyboard.press("Tab");
     await this.clickButton(this.getYourPolicyNow);
     await this.clickButton(this.acceptAndProceedButton);
   }
+
+  async fillingTheHealhPolicyForm(
+    CR: string,
+    // VAT: string,
+    nationalID_IqamaID: string,
+    mobileNumber: string,
+    //  customerDOB: string,
+    //emailAddress: string,
+  ) {
+    await this.setText(this.unifiedNumber, CR);
+
+    await this.setText(this.nationalID_IqamaIDField, nationalID_IqamaID);
+    // await this.setText(this.dateOfBirthField, customerDOB);
+    await this.setText(this.mobileNumberField, mobileNumber);
+    // await this.setText(this.emailAddressField, emailAddress);
+    await this.page.keyboard.press("Tab");
+    await this.clickButton(this.getYourPolicyNow);
+
+    //  await this.setText(this.vatField, VAT);
+
+    await this.clickButton(this.acceptAndProceedButton);
+  }
+
   async checkIfPolicyStartDateCantTakePastDays(): Promise<string> {
     const yesterday = new Date();
     yesterday.setDate(yesterday.getDate() - 1);

@@ -5,7 +5,7 @@
     "lang": "en"
   },
   "uat": {
-    "baseUrl": "https://uat-sp.alrajhitakaful.com/web/auth",
+    "baseUrl": "https://uat-sp.alrajhitakaful.com/life-web/auth",
     "timeout": 30000,
     "lang": "en"
   },

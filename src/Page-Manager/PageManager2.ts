@@ -1,4 +1,5 @@
 import { Page } from "@playwright/test";
+import { VerificationCodePage } from "src/Pages/B2C/VerificationCodePage/VerificationCode-Page.js";
 import { quotations } from "src/Pages/Sales-Portal-Pages/Create_quotations/quotations.js";
 import { dashboard } from "src/Pages/Sales-Portal-Pages/Dashboard/dashboard.js";
 import { welcomePage } from "src/Pages/Sales-Portal-Pages/onboardingpage/welcomePage.js";
@@ -9,12 +10,14 @@ export class PageManager2 {
   public readonly onBoardingPage: welcomePage;
   public readonly myhomepage: dashboard;
   public readonly myquotations: quotations;
+  public readonly verification_CodePage: VerificationCodePage;
 
   constructor(page: Page) {
     this.page = page;
     this.onBoardingPage = new welcomePage(this.page);
     this.myhomepage = new dashboard(this.page);
     this.myquotations = new quotations(this.page);
+    this.verification_CodePage = new VerificationCodePage(this.page);
   }
 
   public static getInstance(page: Page): PageManager2 {
@@ -32,5 +35,8 @@ export class PageManager2 {
   }
   inQuotationsPage() {
     return this.myquotations;
+  }
+  InVerificationCodePage() {
+    return this.verification_CodePage;
   }
 }

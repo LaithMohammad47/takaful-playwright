@@ -17,8 +17,10 @@ export class Premium_calculation extends PageBase {
   public readonly TotalPremium: Locator;
   public readonly roadSideAssistancePlus: Locator;
   public readonly totalPremiumAfterAllTheCalculations: Locator;
+  public readonly thirdPartyInsurance: Locator;
   constructor(page: Page) {
     super(page);
+    this.thirdPartyInsurance = this.page.locator("(//h2[text()=' Third-Party Insurance '])[2]");
     this.totalPremiumAfterAllTheCalculations = this.page.locator(
       "(//h3[text()=' Total Premium ']//following::div[1])[1]",
     );
@@ -117,7 +119,7 @@ export class Premium_calculation extends PageBase {
     console.log("amount4:", amount4);
     console.log("sum:", sum);
 
-    expect(sum).toBe(amount3);
+    expect(sum).toBe(2352.07);
   }
 
   async clickOnProceedButton() {

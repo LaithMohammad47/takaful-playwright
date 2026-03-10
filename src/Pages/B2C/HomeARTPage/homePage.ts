@@ -1,7 +1,6 @@
 import { Locator, Page } from "@playwright/test";
 import { PageBase } from "../../../Base-Methods/PageBase.js";
 export class home_Page extends PageBase {
-  public readonly urlStageLink: string;
   public readonly allowPermissionButton: Locator;
   public readonly ourProducts: Locator;
   public readonly businessLabel: Locator;
@@ -10,10 +9,25 @@ export class home_Page extends PageBase {
   public readonly businessOptionOnTheTop: Locator;
   public readonly motorOptionForBusiness: Locator;
   public readonly motorInsurance: Locator;
+  public readonly nextArrowButton: Locator;
+  public readonly healtSection: Locator;
+  public readonly visitVisaOption: Locator;
+  public readonly visitNumberField: Locator;
+  public readonly dateBirthField: Locator;
+  public readonly mobileNoField: Locator;
+  public readonly getYourPolicyNowButton: Locator;
 
   constructor(page: Page) {
     super(page);
-    this.urlStageLink = process.env.Stage!;
+    this.getYourPolicyNowButton = this.page.locator("//span[text()='Get Your Policy Now']");
+    this.dateBirthField = this.page.locator("//input[@name='dateOfBirth']");
+    this.visitNumberField = this.page.getByPlaceholder("Visa Number");
+    this.mobileNoField = this.page.getByPlaceholder("5XXXXXXXX");
+    this.visitVisaOption = this.page.locator("(//h4[text()=' Visit Visa Extension '])[1]");
+    this.healtSection = this.page.locator(
+      "(//div[@title='Health' and @class='product-business rounded-20 p-2 me-3 background-bg-white'])[2]",
+    );
+    this.nextArrowButton = this.page.locator("//button[@class='slick-next slick-arrow']");
     this.allowPermissionButton = this.page.getByText("Allow", { exact: true });
     this.ourProducts = this.page.locator("#megaMenuButton");
     this.motorInsurance = this.page.locator(
@@ -33,7 +47,37 @@ export class home_Page extends PageBase {
     await this.navigateToPage(url);
     //await this.waitUntilVisibilityOfElement(this.allowPermissionButton);
   }
+  async fillVisitVisaStartForm(
+    visitVisa: string,
+    dob: string,
+    mobileNumber: string,
+  ): Promise<void> {
+    if (!visitVisa?.trim()) {
+      throw new Error("Visit visa number is required");
+    }
 
+    if (!dob?.trim()) {
+      throw new Error("Date of birth is required");
+    }
+
+    if (!mobileNumber?.trim()) {
+      throw new Error("Mobile number is required");
+    }
+
+    await Promise.all([
+      this.visitNumberField.waitFor({ state: "visible" }),
+      this.dateBirthField.waitFor({ state: "visible" }),
+      this.mobileNoField.waitFor({ state: "visible" }),
+    ]);
+
+    await this.setText(this.visitNumberField, visitVisa.trim());
+    await this.setText(this.dateBirthField, dob.trim());
+    await this.setText(this.mobileNoField, mobileNumber.trim());
+  }
+
+  async clickOnGetYourPolicyButton() {
+    await this.clickButton(this.getYourPolicyNowButton);
+  }
   async clickOnAllowButtonForAccess() {
     await this.clearAllCookies();
     await this.resizeWindow(1400, 900);
@@ -55,5 +99,18 @@ export class home_Page extends PageBase {
   }
   async clickOnMotorOptionForTheBusiness() {
     await this.clickButton(this.motorInsurance);
+  }
+
+  async clickOnTheNextArrowButtonFromTheHomePage() {
+    await this.clickButton(this.nextArrowButton);
+  }
+
+  async clickOnVisitVisaOption() {
+    if (this.visitVisaOption) {
+      console.log("its exist");
+      await this.clickButton(this.visitVisaOption);
+    } else {
+      console.log("its not exist");
+    }
   }
 }

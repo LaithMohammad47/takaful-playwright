@@ -49,14 +49,12 @@ test.describe.serial("@TC03 @Regression Get Motor Policy", () => {
 
   test("Fill Motor Insurance Form", async () => {
     await test.step("Fill policy holder details", async () => {
-      await pm
-        .InMotorInsurancePage()
-        .fillingThePolicyHolderDetails(
-          user.nationalID_IqamaID,
-          user.mobileNumber,
-          user.emailAddress,
-          user.sequenceNumber,
-        );
+      await pm.InMotorInsurancePage().fillingThePolicyHolderDetails(
+        user.nationalID_IqamaID,
+        user.mobileNumber,
+        user.emailAddress,
+        // user.sequenceNumber,
+      );
       await pm.InVerificationCodePage().waitForLoad(/revamp-individual-motor-quotation-otp/);
       await expect(pm.InVerificationCodePage().OTPContainer).toBeVisible();
     });
