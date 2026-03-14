@@ -16,9 +16,17 @@ export class MyPoliciesPageForSME extends PageBase {
   public readonly addDriverButton: Locator;
   public readonly downloadButton: Locator;
   public readonly policyNumberValue: Locator;
+  public readonly healthButton: Locator;
+  public readonly startdate: Locator;
+  public readonly expirydate: Locator;
+  public readonly noOfMembers: Locator;
 
   constructor(page: Page) {
     super(page);
+    this.noOfMembers = this.page.locator("//span[text()='No. of Members']/following::span[1]");
+    this.expirydate = this.page.locator("//span[text()='Expiry Date']/following::span[1]");
+    this.startdate = this.page.locator("//span[text()='Start Date']/following::span[1]");
+    this.healthButton = this.page.locator("//div[text()=' Health ']");
     this.myPoliciesOptionFromTheSideMenu = this.page.locator("//span[text()='My Policies']");
     this.firstPolicyDetailsButton = this.page.locator(
       "(//span[@class='rounded-16 d-flex icon-padding background-tint-blue']//following::button[1])[1]",
@@ -47,7 +55,9 @@ export class MyPoliciesPageForSME extends PageBase {
       "(//span[text()='Policy Number']//following::span[1])[1]",
     );
   }
-
+  async clickOnHealthButton() {
+    await this.clickButton(this.healthButton);
+  }
   async clickOnMyPoliciesOptionFromTheSideMenu() {
     await this.waitUntilVisibilityOfElement(this.myPoliciesOptionFromTheSideMenu);
     await this.clickButton(this.myPoliciesOptionFromTheSideMenu);
@@ -94,12 +104,10 @@ export class MyPoliciesPageForSME extends PageBase {
   async verifyTheThankMessageAppeard() {
     await this.waitUntilVisibilityOfElement(this.thankYouMessage);
   }
-
   async clickOnAddAddOnsButton() {
     await this.waitUntilElementToBeClickable(this.addAddOnsButton);
     await this.clickButton(this.addAddOnsButton);
   }
-
   async clickAllAddOns() {
     const count = await this.anyOptionFromTheAddOns.count();
     for (let i = 0; i < count; i++) {
@@ -114,10 +122,23 @@ export class MyPoliciesPageForSME extends PageBase {
     await this.waitUntilElementToBeClickable(this.downloadButton);
     await this.clickButton(this.downloadButton);
   }
-
   async checkThePolicyNumberValue() {
     const UIpolicyNumberValue = await this.getText(this.policyNumberValue);
     console.log("the policy number is " + UIpolicyNumberValue);
     expect(UIpolicyNumberValue).toBeTruthy();
+  }
+  async checkingThePolicyDetails() {
+    const fields = [
+      { name: "Policy Number", locator: this.policyNumberValue },
+      { name: "Start Date", locator: this.startdate },
+      { name: "Expiry Date", locator: this.expirydate },
+      { name: "Number of Members", locator: this.noOfMembers },
+    ];
+
+    for (const field of fields) {
+      const value = await this.getText(field.locator);
+      console.log(`The ${field.name} is: ${value}`);
+      expect(value).toBeTruthy();
+    }
   }
 }

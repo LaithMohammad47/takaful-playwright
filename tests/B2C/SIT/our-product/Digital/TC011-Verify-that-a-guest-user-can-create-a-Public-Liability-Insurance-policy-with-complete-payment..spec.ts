@@ -1,0 +1,62 @@
+import { Page, test, Browser } from "@playwright/test";
+import { PageManager } from "src/Page-Manager/PageManager.js";
+import { openBrowser } from "tests/Keywords.js";
+import { JsonReader } from "utils/JsonReader.js";
+
+test.describe
+  .serial("@TC011 @Regression @Digital Guest User : Create a Public Liability Insurance policy", () => {
+  let page: Page;
+  let pm: PageManager;
+  let browser: Browser;
+
+  const users = JsonReader.getData<
+    Array<{
+      nationalID_IqamaID: string;
+      customerDOB: string;
+      mobileNumber: string;
+      emailAddress: string;
+      sequenceNumber: string;
+      AddDriverDOB: string;
+    }>
+  >("test-data/MotorData.json");
+  const user = users[1];
+
+  test.beforeAll(async () => {
+    await test.step("Launch the URL", async () => {
+      const result = await openBrowser("edge", JsonReader.getEnv("uat2").baseUrl);
+      browser = result.browser;
+      page = result.page;
+      pm = PageManager.getInstance(page);
+    });
+  });
+
+  test("Navigate to Contract Plant Insurance Page", async () => {
+    await test.step("Click Allow Button", async () => {
+      await pm.ARTHomePage().clickOnAllowButtonForAccess();
+    });
+    await test.step("Click business Button from the middle of the page", async () => {
+      await pm.ARTHomePage().clickOnBusinessButtonInTheMiddleOfThePage();
+    });
+    await test.step("Click on explore all products button", async () => {
+      await pm.ARTHomePage().clickOnAllProductsButtonFromTheHomePage();
+    });
+    await test.step("Click on Public liabilty button", async () => {
+      await pm.ARTHomePage().clickOnPublicLiability();
+    });
+  });
+
+  test("Handling the Get a call form", async () => {
+    await test.step("filling the form", async () => {
+      await pm
+        .InPublicLiabilityFlow()
+        .handlingTheGroupContactDetails(user.mobileNumber, user.emailAddress);
+    });
+    await test.step("check the thanks message before the calling", async () => {
+      await pm.IncContractorAllRiskFlow().getTheThankYouMessage();
+    });
+  });
+
+  test.afterAll(async () => {
+    await browser.close();
+  });
+});

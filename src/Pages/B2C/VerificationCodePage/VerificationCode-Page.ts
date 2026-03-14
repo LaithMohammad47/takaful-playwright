@@ -13,7 +13,7 @@ export class VerificationCodePage extends PageBase {
     await this.OTPContainer.first().click();
     for (let i = 0; i < 6; i++) {
       await this.OTPContainer.nth(i).type((i + 1).toString());
-      await this.page.waitForTimeout(1000);
+      await this.waitForSeconds(0.1);
     }
     await this.page.keyboard.press("Enter");
     //await this.page.waitForURL(/quotation|summary|details/, { timeout: 30_000 });

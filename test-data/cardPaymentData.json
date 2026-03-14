@@ -5,5 +5,12 @@
     "CVV": "123",
     "CardHolderName": "Automation",
     "Iban": "0230825947458020058123"
+  },
+  {
+    "CARDNUM": "4111111111111111",
+    "EXPIRYDATE": "09/28",
+    "CVV": "123",
+    "CardHolderName": "Automation",
+    "Iban": "0230825947458020058123"
   }
 ]

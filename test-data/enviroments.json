@@ -14,6 +14,11 @@
     "timeout": 30000,
     "lang": "en"
   },
+  "uat1AR": {
+    "baseUrl": "https://dcp-uat-oci.alrajhitakaful.com/ar",
+    "timeout": 30000,
+    "lang": "en"
+  },
   "uat2": {
     "baseUrl": "https://dcp-uat-oci.alrajhitakaful.com/en",
     "timeout": 30000,

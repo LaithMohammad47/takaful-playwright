@@ -19,13 +19,10 @@ export class MyAccounts extends PageBase {
     this.myAccountButton = this.page.locator("//span[text()='My Account']");
     this.individualButton = this.page.locator("//div[text()='Individual' and @class='mt-3']");
     this.smeButton = this.page.locator("//div[text()='SME' and @class='mt-3']");
-
     this.nationalIDFieldForTheIndividual = this.page.getByPlaceholder("National ID");
     this.mobileNumberFieldForTheIndividual = this.page.getByPlaceholder("5XXXXXXXX");
-
     this.cr_UnifiedNumber = this.page.getByPlaceholder("CR / Unified Number");
     this.smeMobileNumberField = this.page.getByPlaceholder("5XXXXXXXX");
-
     this.proceedButton = this.page.locator("//button[@type='submit']");
   }
 

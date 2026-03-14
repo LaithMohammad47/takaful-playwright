@@ -1,6 +1,6 @@
 import { Page, test, Browser, expect } from "@playwright/test";
 import { PageManager2 } from "src/Page-Manager/PageManager2.js";
-import { openBrowser } from "tests/Keywords.js";
+import { delay, openBrowser } from "tests/Keywords.js";
 import { JsonReader } from "utils/JsonReader.js";
 
 test.describe
@@ -151,5 +151,6 @@ test.describe
 
   test.afterAll(async () => {
     await browser.close();
+    await delay(5000);
   });
 });

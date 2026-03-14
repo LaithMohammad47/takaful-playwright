@@ -9,14 +9,21 @@ export class Payment_confirmation extends PageBase {
   public readonly cardNumberField: Locator;
   public readonly dateInput: Locator;
   public readonly cvvInputField: Locator;
+  public readonly AR_cvvInputField: Locator;
+
   public readonly iframeCardDetails: FrameLocator;
   public readonly iframeForTheCVV: FrameLocator;
 
   public readonly ACSiframeCardDetails: FrameLocator;
   public readonly proceedToPaymentButton: Locator;
+  public readonly AR_proceedToPaymentButton: Locator;
+
   public readonly cardHolderName: Locator;
+  //public readonly AR_cardHolderName: Locator;
+
   public readonly ACS_submitButton: Locator;
   public readonly editIconInTheIbanField: Locator;
+  public readonly AR_dateInput: Locator;
 
   constructor(page: Page) {
     super(page);
@@ -29,14 +36,21 @@ export class Payment_confirmation extends PageBase {
     this.ACSiframeCardDetails = this.page.frameLocator("//iframe[@class='wpwl-target']");
     this.ACS_submitButton = this.ACSiframeCardDetails.locator("//input[@value='Pay']");
     this.proceedToPaymentButton = this.page.locator("//button[text()='Pay now']");
+    this.AR_proceedToPaymentButton = this.page.locator("//button[text()='إدفع الأن']");
     this.cardHolderName = this.page.locator("//input[@name='card.holder']");
+    //this.AR_cardHolderName = this.page.locator("//input[@name='card.holder']");
     this.ibanField = this.page.getByPlaceholder("IBAN Number");
     this.saveButton = this.page.locator("//span[text()='Save']");
     this.cardNumberField = this.iframeCardDetails.locator("//input[@name = 'card.number']");
     this.dateInput = this.page.locator(
       "//div[text()='Expiry Date']//following::input[@type='tel']",
     );
+    this.AR_dateInput = this.page.locator(
+      "//div[text()='تاريخ الإنتهاء']//following::input[@type='tel']",
+    );
     this.cvvInputField = this.iframeForTheCVV.locator("//input[@title='Security Code CVV']");
+    this.AR_cvvInputField = this.iframeForTheCVV.locator("//input[@title='رمز الحماية CVV']");
+
     this.paymentMethodType = this.page.locator(
       "(//div[@class='card payment-method__card rounded-8 background-white p-2 w-30 ng-star-inserted'])[2]",
     );
@@ -65,8 +79,20 @@ export class Payment_confirmation extends PageBase {
     await this.dateInput.fill(EXPIRYDATE);
     await this.cvvInputField.fill(CVV);
   }
+
+  async enterArabicCardDetails(CARDNUM: string, EXPIRYDATE: string, CVV: string) {
+    await this.page.waitForTimeout(1000);
+    // await this.cardNumberField.waitFor({ state: "visible", timeout: 1 });
+    await this.cardNumberField.fill(CARDNUM);
+    await this.AR_dateInput.fill(EXPIRYDATE);
+    await this.AR_cvvInputField.fill(CVV);
+  }
+
   async clickOnPayNowButton() {
     await this.clickButton(this.proceedToPaymentButton);
+  }
+  async clickOnArabicPayNowButton() {
+    await this.clickButton(this.AR_proceedToPaymentButton);
   }
   async fillTheCardHolderName(cardHolderName: string) {
     await this.cardHolderName.fill(cardHolderName);

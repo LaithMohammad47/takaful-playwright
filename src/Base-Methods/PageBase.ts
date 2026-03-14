@@ -33,8 +33,9 @@ export class PageBase {
    * @deprecated Use expect assertions or auto-waiting locators instead.
    */
   async waitForSeconds(timeInSeconds: number) {
-    console.warn("Usage of waitForSeconds is deprecated. Prefer auto-waiting.");
+    console.log("Wait is started.");
     await this.page.waitForTimeout(timeInSeconds * 15000);
+    console.log("Wait is finished.");
   }
 
   /**

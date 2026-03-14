@@ -1,0 +1,158 @@
+import { Page, test, Browser, expect } from "@playwright/test";
+import { PageManager2 } from "src/Page-Manager/PageManager2.js";
+import { delay, openBrowser } from "tests/Keywords.js";
+import { JsonReader } from "utils/JsonReader.js";
+
+test.describe
+  .serial("TC001 @Regression @P&S @NSTPFLOW @DT-Life Verify Mandatory Fields and Navigation to Product Plan", () => {
+  let page: Page;
+  let pm: PageManager2;
+  let browser: Browser;
+
+  const users = JsonReader.getData<
+    Array<{
+      username: string;
+      password: string;
+    }>
+  >("test-data/AgentUserUAT.json");
+  const user = users[0];
+
+  const customerInfo = JsonReader.getData<
+    Array<{
+      nationalID: string;
+      emailID: string;
+      mobileNumber: string;
+      birthYear: string;
+      birthMonth: string;
+    }>
+  >("test-data/salesPortalAgentData.json");
+  const users_sales = customerInfo[0];
+
+  test.beforeAll(async () => {
+    await test.step("Launch the URL", async () => {
+      const result = await openBrowser("chromium", JsonReader.getEnv("uat").baseUrl);
+      browser = result.browser;
+      page = result.page;
+      pm = PageManager2.getInstance(page);
+    });
+  });
+  test("Login Actions", async () => {
+    await test.step("Click on Agent Login button", async () => {
+      await pm.inOnboardingPage().clickOnAgentLoginButton();
+    });
+
+    await test.step("Enter username", async () => {
+      await pm.inOnboardingPage().fillUserNameField(user.username);
+    });
+
+    await test.step("Enter password", async () => {
+      await pm.inOnboardingPage().fillPasswordField(user.password);
+    });
+
+    await test.step("Click on Sign In button", async () => {
+      await pm.inOnboardingPage().clickOnSignInButton();
+    });
+    /*
+    await test.step("Filling the Verification Code", async () => {
+      await pm.inOnboardingPage().fillingfirstOTPs("123456");
+    });
+    await test.step("Click on Verify OTP button", async () => {
+      await pm.inOnboardingPage().clickOnVerifyOtpButton();
+    });
+    */
+  });
+  test("Verify the visibility of the Create button", async () => {
+    await test.step("Click on Quotations button", async () => {
+      await pm.inHomePage().clickOnQuotationsTextButton();
+    });
+
+    await test.step("Verify Create button is visible", async () => {
+      await expect(pm.inHomePage().createButton).toBeVisible({ timeout: 10000 });
+    });
+
+    await test.step("Click on Create button", async () => {
+      await pm.inHomePage().clickOnCreatButton();
+    });
+  });
+
+  test("Verify Selecting Individual", async () => {
+    await test.step("Verify Individual option is visible", async () => {
+      await expect(pm.inQuotationsPage().individualOption).toBeVisible({ timeout: 10000 });
+    });
+
+    await test.step("Click on Individual option", async () => {
+      await pm.inQuotationsPage().clickOnIndividual();
+    });
+
+    await test.step("Click on Life button", async () => {
+      await pm.inQuotationsPage().clickOnLifeButton();
+    });
+  });
+  test("Handling the policy holder section", async () => {
+    await test.step("Check visibility of Select ID Type", async () => {
+      await expect(pm.inQuotationsPage().selectIDType).toBeVisible();
+    });
+
+    await test.step("Check visibility of National ID / Iqama Number field", async () => {
+      await expect(pm.inQuotationsPage().nationalID_IqamaNumbe).toBeVisible();
+    });
+
+    await test.step("Check visibility of Email ID field", async () => {
+      await expect(pm.inQuotationsPage().emailID).toBeVisible();
+    });
+
+    await test.step("Check visibility of Mobile field", async () => {
+      await expect(pm.inQuotationsPage().mobile).toBeVisible();
+    });
+
+    await test.step("Check visibility of Gregorian Calendar option", async () => {
+      await expect(pm.inQuotationsPage().calendarTypeGregorianOption).toBeVisible();
+    });
+
+    await test.step("Check visibility of Birth Year dropdown", async () => {
+      await expect(pm.inQuotationsPage().birthYear).toBeVisible();
+    });
+
+    await test.step("Check visibility of Birth Month dropdown", async () => {
+      await expect(pm.inQuotationsPage().birthMonth).toBeVisible();
+    });
+  });
+  test("Filling the Customer Information", async () => {
+    await test.step("fill the customer Info", async () => {
+      await pm
+        .inQuotationsPage()
+        .fillTheCustomerInformationUpdateMethod(
+          users_sales.nationalID,
+          users_sales.emailID,
+          users_sales.mobileNumber,
+          users_sales.birthYear,
+          users_sales.birthMonth,
+        );
+    });
+  });
+  test("clicking on the verify button", async () => {
+    await test.step("click on the verify button", async () => {
+      await pm.inQuotationsPage().clickOnVerifyButton();
+    });
+  });
+  test("Handling the Personal Details Section", async () => {
+    await test.step("Fill the personal details section", async () => {
+      await pm.inQuotationsPage().fillThePersonalDetailsSection();
+    });
+
+    await test.step("Fill the other details", async () => {
+      await pm.inQuotationsPage().fillTheOtherDetails();
+    });
+
+    await test.step("Click on the Next button", async () => {
+      await pm.inQuotationsPage().clickOnNextButton();
+    });
+  });
+
+  test.afterAll(async () => {
+    if (browser) {
+      await browser.close();
+      await delay(5000);
+    }
+  });
+});
