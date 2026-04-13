@@ -4,7 +4,7 @@ import { openBrowser } from "tests/Keywords.js";
 import { fetchOtpFlow } from "tests/otpHelper.js";
 import { JsonReader } from "utils/JsonReader.js";
 
-test.describe.serial("@TC16 @Regression @Digital Logged in User : Create a VVE policy", () => {
+test.describe.serial("@TC16 @Regression Logged in User : Create a VVE policy", () => {
   let page: Page;
   let pm: PageManager;
   let browser: Browser;

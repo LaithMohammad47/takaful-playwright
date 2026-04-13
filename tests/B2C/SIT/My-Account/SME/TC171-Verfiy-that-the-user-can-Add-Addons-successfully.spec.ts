@@ -8,6 +8,16 @@ test.describe.serial("@TC171 @Regression  Verfiy that the user can Add Addons su
   let pm: PageManager;
   let browser: Browser;
 
+  const cardDetails = JsonReader.getData<
+    Array<{
+      CARDNUM: string;
+      EXPIRYDATE: string;
+      CVV: string;
+      CardHolderName: string;
+      Iban: string;
+    }>
+  >("test-data/cardPaymentData.json");
+  const cardInfo = cardDetails[1];
   const users = JsonReader.getData<
     Array<{
       CR: string;
@@ -21,11 +31,11 @@ test.describe.serial("@TC171 @Regression  Verfiy that the user can Add Addons su
       manufactureYEAR: string;
     }>
   >("test-data/SmeData.json");
-  const user = users[0];
+  const user = users[1];
 
   test.beforeAll(async () => {
     await test.step("Launch the URL", async () => {
-      const result = await openBrowser("edge", JsonReader.getEnv("uat1").baseUrl);
+      const result = await openBrowser("edge", JsonReader.getEnv("uat2").baseUrl);
       browser = result.browser;
       page = result.page;
       pm = PageManager.getInstance(page);
@@ -90,7 +100,35 @@ test.describe.serial("@TC171 @Regression  Verfiy that the user can Add Addons su
     });
 
     await test.step("Click all available add-ons", async () => {
-      await pm.InMySMEPoliciesPage().clickAllAddOns();
+      await pm.InMySMEPoliciesPage().clickAddOns();
+    });
+    await test.step("Click on check box button", async () => {
+      await pm.InMySMEPoliciesPage().clickOnCheckBox();
+      await pm.InMySMEPoliciesPage().waitForSeconds(0.5);
+    });
+    await test.step("Click on proceed button", async () => {
+      await pm.InMySMEPoliciesPage().clickOnProceedButton();
+    });
+    await test.step("Click on proceed button", async () => {
+      await pm.InMySMEPoliciesPage().clickOnProceedButton();
+    });
+
+    await test.step("Handling the first payment action", async () => {
+      await pm.InMyPoliciesPage().handlinTheFirstPaymentAction();
+    });
+
+    await test.step("Enter card details", async () => {
+      await pm
+        .InPaymentConfirmationPage()
+        .enterCardDetails(cardInfo.CARDNUM, cardInfo.EXPIRYDATE, cardInfo.CVV);
+    });
+
+    await test.step("Fill the card holder name", async () => {
+      await pm.InPaymentConfirmationPage().fillTheCardHolderName(cardInfo.CardHolderName);
+    });
+
+    await test.step("Click on Proceed To Payment button", async () => {
+      await pm.InPaymentConfirmationPage().clickOnPayNowButton();
     });
     await test.step("Wait briefly After clicking add-ons", async () => {
       await pm.InMySMEPoliciesPage().waitForSeconds(0.5);

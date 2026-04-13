@@ -7,28 +7,35 @@ import { Premium_calculation } from "src/Pages/B2C/OurProducts/PremiumCalculatio
 import { Payment_confirmation } from "src/Pages/B2C/OurProducts/PaymentConfirmationPage.js";
 import { BusinessMotorInsuranceProceedFlow } from "src/Pages/B2C/OurProducts/MotorInsuranceFlow--Business.js";
 import { MyAccounts } from "src/Pages/B2C/HomeARTPage/MyAccount.js";
-import { MyPoliciesPageForIndividual } from "src/Pages/B2C/My-Policies-Page/Individual-pages/Policies-Page-For-Individual.js";
+import { MyPoliciesPageForIndividual } from "src/Pages/B2C/My-Policies-Page/all policies/Policies-Page-For-Individual.js";
 import { MyPoliciesPageForSME } from "src/Pages/B2C/My-Policies-Page/SME-pages/Policies-Page-For-SME.js";
 import { yourpolicies } from "src/Pages/B2C/Renew-Policies/Your-Policies.js";
-import { visitviaflowpages } from "src/Pages/B2C/My-Policies-Page/Individual-pages/visitvisaflow.js";
-import { homePolicyCreationFlow } from "src/Pages/B2C/My-Policies-Page/Individual-pages/HomePolicyFlowPages.js";
-import { mmpFlow } from "src/Pages/B2C/My-Policies-Page/Individual-pages/MMP-PolicyFlow.js";
-import { cyberinsurance } from "src/Pages/B2C/My-Policies-Page/Individual-pages/cybersecurityflow.js";
-import { cntractorandmachineflow } from "src/Pages/B2C/My-Policies-Page/Individual-pages/contractorPlantAndMachineFlow.js";
-import { domesticHelperflow } from "src/Pages/B2C/My-Policies-Page/Individual-pages/domesticHelperFlow.js";
+import { visitviaflowpages } from "src/Pages/B2C/My-Policies-Page/all policies/visitvisaflow.js";
+import { homePolicyCreationFlow } from "src/Pages/B2C/My-Policies-Page/all policies/HomePolicyFlowPages.js";
+import { mmpFlow } from "src/Pages/B2C/My-Policies-Page/all policies/MMP-PolicyFlow.js";
+import { cyberinsurance } from "src/Pages/B2C/My-Policies-Page/all policies/cybersecurityflow.js";
+import { cntractorandmachineflow } from "src/Pages/B2C/My-Policies-Page/all policies/contractorPlantAndMachineFlow.js";
+import { domesticHelperflow } from "src/Pages/B2C/My-Policies-Page/all policies/domesticHelperFlow.js";
 import { healthflowpages } from "src/Pages/B2C/My-Policies-Page/SME-pages/healthpagesflow.js";
-import { grouplifeinsurance } from "src/Pages/B2C/My-Policies-Page/Individual-pages/grouplifeinsuranceflow.js";
-import { workmeninsurancelflow } from "src/Pages/B2C/My-Policies-Page/Individual-pages/workmeninsurance.js";
-import { fidelityGuranteFlow } from "src/Pages/B2C/My-Policies-Page/Individual-pages/fidelityGuaranteeflow.js";
-import { contractorsallrisksFlow } from "src/Pages/B2C/My-Policies-Page/Individual-pages/contractorsallrisk.js";
-import { tradeCreditFlows } from "src/Pages/B2C/My-Policies-Page/Individual-pages/tradeCreditFlow.js";
-import { publicLiabilityflow } from "src/Pages/B2C/My-Policies-Page/Individual-pages/publicliabilityFlow.js";
-import { travelInsuranceFlows } from "src/Pages/B2C/My-Policies-Page/Individual-pages/travelinsuranceflow.js";
+import { grouplifeinsurance } from "src/Pages/B2C/My-Policies-Page/all policies/grouplifeinsuranceflow.js";
+import { workmeninsurancelflow } from "src/Pages/B2C/My-Policies-Page/all policies/workmeninsurance.js";
+import { fidelityGuranteFlow } from "src/Pages/B2C/My-Policies-Page/all policies/fidelityGuaranteeflow.js";
+import { contractorsallrisksFlow } from "src/Pages/B2C/My-Policies-Page/all policies/contractorsallrisk.js";
+import { tradeCreditFlows } from "src/Pages/B2C/My-Policies-Page/all policies/tradeCreditFlow.js";
+import { publicLiabilityflow } from "src/Pages/B2C/My-Policies-Page/all policies/publicliabilityFlow.js";
+import { travelInsuranceFlows } from "src/Pages/B2C/My-Policies-Page/all policies/travelinsuranceflow.js";
+import { mypolicyallriskflow } from "src/Pages/B2C/My-Policies-Page/all policies/propertyallriskflow.js";
+import { loginEskapage } from "src/Pages/Eska/login-page.js";
+import { homeEskapage } from "src/Pages/Eska/homePageEska.js";
+import { medicalpoliciesflow } from "src/Pages/Eska/medicalProduction-policiesflows.js";
 
 export class PageManager {
   public static instance: PageManager | null = null;
   public readonly page: Page;
   public readonly homePage: home_Page;
+  public readonly medical_policiesFlow: medicalpoliciesflow;
+  public readonly logineskapage: loginEskapage;
+  public readonly homeeskapage: homeEskapage;
   public readonly motorInsurancePage: MotorInsurancePage;
   public readonly verification_CodePage: VerificationCodePage;
   public readonly motorinsuranceformforbusiness: BusinessMotorInsurance;
@@ -53,10 +60,15 @@ export class PageManager {
   public readonly tradeCreditflow: tradeCreditFlows;
   public readonly publicliabilityFlow: publicLiabilityflow;
   public readonly travelinsuranceflow: travelInsuranceFlows;
+  public readonly allriskpropertyflow: mypolicyallriskflow;
 
   constructor(page: Page) {
     this.page = page;
     this.homePage = new home_Page(this.page);
+    this.medical_policiesFlow = new medicalpoliciesflow(this.page);
+    this.logineskapage = new loginEskapage(this.page);
+    this.homeeskapage = new homeEskapage(this.page);
+    this.allriskpropertyflow = new mypolicyallriskflow(this.page);
     this.travelinsuranceflow = new travelInsuranceFlows(this.page);
     this.publicliabilityFlow = new publicLiabilityflow(this.page);
     this.tradeCreditflow = new tradeCreditFlows(this.page);
@@ -93,6 +105,18 @@ export class PageManager {
 
   ARTHomePage() {
     return this.homePage;
+  }
+  InMedicialPoliciesFlow() {
+    return this.medical_policiesFlow;
+  }
+  InEskaLifeLoginPage() {
+    return this.logineskapage;
+  }
+  InEskaHomePage() {
+    return this.homeeskapage;
+  }
+  InMyAllriskPropertyFlow() {
+    return this.allriskpropertyflow;
   }
   InTravelInsuranceFlow() {
     return this.travelinsuranceflow;

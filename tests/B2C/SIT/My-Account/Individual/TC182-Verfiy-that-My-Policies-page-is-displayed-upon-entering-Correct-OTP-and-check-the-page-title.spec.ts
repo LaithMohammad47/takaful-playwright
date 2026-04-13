@@ -24,7 +24,7 @@ test.describe
 
   test.beforeAll(async () => {
     await test.step("Launch the URL", async () => {
-      const result = await openBrowser("edge", JsonReader.getEnv("uat1").baseUrl);
+      const result = await openBrowser("edge", JsonReader.getEnv("uat2").baseUrl);
       browser = result.browser;
       page = result.page;
       pm = PageManager.getInstance(page);
@@ -60,8 +60,9 @@ test.describe
   });
 
   test("Handling My-Policies Page", async () => {
-    await test.step("click on policy details button", async () => {
-      await pm.InMyPoliciesPage().clickOnTheFirstPolicyDetailsButton();
+    await test.step("check if my policy page opened", async () => {
+      await pm.InMyPoliciesPage().waitForSeconds(1);
+      await pm.InMyPoliciesPage().checkIfMypolicyPageOpened();
     });
   });
   test.afterAll(async () => {

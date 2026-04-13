@@ -23,5 +23,10 @@
     "baseUrl": "https://dcp-uat-oci.alrajhitakaful.com/en",
     "timeout": 30000,
     "lang": "en"
+  },
+  "eskaLife": {
+    "baseUrl": "https://medicaluat.alrajhitakaful.com/medicalinsurance/login",
+    "timeout": 30000,
+    "lang": "en"
   }
 }

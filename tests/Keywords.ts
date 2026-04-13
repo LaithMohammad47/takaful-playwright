@@ -1,5 +1,11 @@
 import { chromium, firefox, webkit, Browser, Page } from "@playwright/test";
+import fs from "fs";
 
+/**
+ * Open a browser and navigate to the given URL.
+ * Supports: chromium, firefox, webkit, edge.
+ * Returns both the browser instance and the first page.
+ */
 export async function openBrowser(
   browserName: string,
   url: string,
@@ -29,19 +35,30 @@ export async function openBrowser(
       break;
 
     default:
-      throw new Error("Browser not supported");
+      throw new Error(`Browser "${browserName}" not supported`);
   }
 
+  if (!fs.existsSync("test-videos")) {
+    fs.mkdirSync("test-videos");
+  }
+  // Create a new context with viewport and video recording
   const context = await browser.newContext({
     viewport: { width: 1280, height: 720 },
     recordVideo: { dir: "test-videos/", size: { width: 1280, height: 720 } },
   });
+
+  // Open a new page in the context
   const page = await context.newPage();
 
+  // Navigate to the URL
   await page.goto(url);
 
   return { browser, page };
 }
+
+/**
+ * Simple delay utility
+ */
 export async function delay(ms: number) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }

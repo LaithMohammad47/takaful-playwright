@@ -4,7 +4,7 @@ import { JsonReader } from "../../../../../../utils/JsonReader.js";
 import { openBrowser } from "tests/Keywords.js";
 
 test.describe
-  .serial("@TC11 @Regression  Verify the policy creation by selecting motor details as Sequence number for Individual Product", () => {
+  .serial("@TC11 @Regression @Motor Verify the policy creation by selecting motor details as Sequence number for Individual Product", () => {
   let page: Page;
   let pm: PageManager;
   let browser: Browser;
@@ -34,7 +34,7 @@ test.describe
 
   test.beforeAll(async () => {
     await test.step("Launch the URL", async () => {
-      const result = await openBrowser("chrome", JsonReader.getEnv("uat1").baseUrl);
+      const result = await openBrowser("chrome", JsonReader.getEnv("uat2").baseUrl);
       browser = result.browser;
       page = result.page;
       pm = PageManager.getInstance(page);
@@ -49,14 +49,12 @@ test.describe
 
   test("Fill Motor Insurance Form", async () => {
     await test.step("Fill policy holder details", async () => {
-      await pm
-        .InMotorInsurancePage()
-        .fillingThePolicyHolderDetails(
-          user.nationalID_IqamaID,
-          user.mobileNumber,
-          user.customerDOB,
-          user.emailAddress,
-        );
+      await pm.InMotorInsurancePage().fillingThePolicyHolderDetails(
+        user.nationalID_IqamaID,
+        user.mobileNumber,
+        user.customerDOB,
+        // user.emailAddress,
+      );
     });
     await test.step("Adding the new vehicle - Filling the sequence Number", async () => {
       await pm.InMotorInsurancePage().fillTheNewVehicleForm(user.sequenceNumber, user.emailAddress);

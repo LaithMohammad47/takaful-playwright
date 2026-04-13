@@ -4,7 +4,7 @@ import { JsonReader } from "../../../../../../utils/JsonReader.js";
 import { openBrowser } from "tests/Keywords.js";
 
 test.describe
-  .serial("@TC07 @Regression  Verify user is able to create policy for 'Smart' for Individual product type", () => {
+  .serial("@TC07 @Regression @Motor  Verify user is able to create policy for 'Smart' for Individual product type", () => {
   let page: Page;
   let pm: PageManager;
   let browser: Browser;
@@ -34,7 +34,7 @@ test.describe
 
   test.beforeAll(async () => {
     await test.step("Launch the URL", async () => {
-      const result = await openBrowser("edge", JsonReader.getEnv("uat1").baseUrl);
+      const result = await openBrowser("edge", JsonReader.getEnv("uat2").baseUrl);
       browser = result.browser;
       page = result.page;
       pm = PageManager.getInstance(page);

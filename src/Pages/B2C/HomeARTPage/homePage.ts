@@ -46,9 +46,29 @@ export class home_Page extends PageBase {
   public readonly tradeCreditFlow: Locator;
   public readonly publicliabilityFlow: Locator;
   public readonly travelInsuranceButton: Locator;
+  public readonly propertyAllRisksInsurance: Locator;
+  public readonly emailInPolicyFlow: Locator;
+  public readonly myAccountButton: Locator;
+  public readonly ourServices: Locator;
+  public readonly raiseAClaims: Locator;
+  public readonly domesticHelperClaimButton: Locator;
+  public readonly claimsINHomePage: Locator;
+  public readonly trackAClaimsOption: Locator;
 
   constructor(page: Page) {
     super(page);
+    this.trackAClaimsOption = this.page.locator("//a[text()=' Track A Claim ']");
+    this.claimsINHomePage = this.page.getByRole("button", { name: "Claims" });
+    this.domesticHelperClaimButton = this.page.getByRole("heading", { name: " Domestic Helper " });
+    this.raiseAClaims = this.page.locator("//a[text()=' Raise A Claim ']");
+    this.ourServices = this.page.locator("//a[@id='mediumMenuButton' and text()=' Our Services ']");
+    this.myAccountButton = this.page.locator(
+      "//button[@class='d-flex gap-2 align-items-center text-capitalize sm primary w-100 font-weight-400 font-size-14 rounded-8 color-white background-main-light-blue']",
+    );
+    this.emailInPolicyFlow = this.page.getByPlaceholder("Example@email.com");
+    this.propertyAllRisksInsurance = this.page.getByRole("heading", {
+      name: " Property All Risks ",
+    });
     this.travelInsuranceButton = this.page.getByRole("heading", { name: "Travel" });
     this.publicliabilityFlow = this.page.getByRole("heading", { name: "Public Liability" });
     this.fidelityGurantee = this.page.getByRole("heading", { name: "Fidelity Guarantee" });
@@ -113,8 +133,29 @@ export class home_Page extends PageBase {
       "(//section[@class='additional-driver-info-icon'])[1]",
     );
   }
+  async clickOnTrackAClaimButton() {
+    await this.clickButton(this.trackAClaimsOption);
+  }
+  async clickOnClaimsButton() {
+    await this.clickButton(this.claimsINHomePage);
+  }
+  async clickOnDomesticHelperClaimsButton() {
+    await this.clickButton(this.domesticHelperClaimButton);
+  }
+  async clickOnRaiseAClaim() {
+    await this.clickButton(this.raiseAClaims);
+  }
+  async clickOnOurServices() {
+    await this.moveToElement(this.ourServices);
+  }
+  async clickOnMyAccountButton() {
+    await this.clickButton(this.myAccountButton);
+  }
   async clickOnTravelButton() {
     await this.clickButton(this.travelInsuranceButton);
+  }
+  async clickOnPropertyAllRisks() {
+    await this.clickButton(this.propertyAllRisksInsurance);
   }
   async clickOnPublicLiability() {
     await this.clickButton(this.publicliabilityFlow);
@@ -162,6 +203,9 @@ export class home_Page extends PageBase {
   async clickOnDomesticHelperInsuranceButton() {
     await this.clickButton(this.domesticHelperInsuranceButton);
   }
+  async clickOnDomesticHelperInsuranceButton_InArabic() {
+    await this.page.locator("(//h4[text()=' تأمين العمالة المنزلية '][1])[1]").click();
+  }
   async clickOnIndividualButtonInTheMiddleOfTHePage() {
     await this.clickButton(this.individualButton);
   }
@@ -187,6 +231,7 @@ export class home_Page extends PageBase {
   }
   async clickOnMedicalMalPracticeButton() {
     await this.clickButton(this.medicalMalPracticeButton);
+    await this.page.locator("//section[@class='art-close-circle']").click({ timeout: 10000 });
   }
   async clickOnAllProductsButtonFromTheHomePage() {
     await this.clickButton(this.exploreAllProductsButton);
@@ -253,6 +298,38 @@ export class home_Page extends PageBase {
     await this.setText(this.dateBirthField, dob.trim());
     await this.setText(this.mobileNoField, mobileNumber.trim());
   }
+  async fillDomesticHelperForm_InArabic(
+    nationalID_IqamaID: string,
+    dob: string,
+    mobileNumber: string,
+  ): Promise<void> {
+    if (!nationalID_IqamaID?.trim()) {
+      throw new Error("National ID / IQAMA ID number is required");
+    }
+
+    if (!dob?.trim()) {
+      throw new Error("Date of birth is required");
+    }
+
+    if (!mobileNumber?.trim()) {
+      throw new Error("Mobile number is required");
+    }
+
+    await Promise.all([
+      this.page
+        .locator("//input[@placeholder='الهوية الوطنية / الإقامة']")
+        .waitFor({ state: "visible" }),
+      this.dateBirthField.waitFor({ state: "visible" }),
+      this.mobileNoField.waitFor({ state: "visible" }),
+    ]);
+
+    await this.setText(
+      this.page.locator("//input[@placeholder='الهوية الوطنية / الإقامة']"),
+      nationalID_IqamaID.trim(),
+    );
+    await this.setText(this.dateBirthField, dob.trim());
+    await this.setText(this.mobileNoField, mobileNumber.trim());
+  }
   async fillVisitVisaStartForm(
     visitVisa: string,
     dob: string,
@@ -310,6 +387,9 @@ export class home_Page extends PageBase {
   async clickOnGetYourPolicyButton() {
     await this.clickButton(this.getYourPolicyNowButton);
   }
+  async clickOnGetYourPolicyButton_InArabic() {
+    await this.page.locator("//span[text()='أمن الآن']").click();
+  }
   async clickOnGetYourPolicyButtonInArabic() {
     await this.clickButton(this.AR_getYourPolicyNowButton);
   }
@@ -358,5 +438,22 @@ export class home_Page extends PageBase {
     } else {
       console.log("its not exist");
     }
+  }
+  async fillingPropPertyAllRisksFileds(
+    unifiedNo: string,
+    nationalID_IqamaID: string,
+    mobileNumber: string,
+  ) {
+    await this.setText(this.crField, unifiedNo);
+    await this.setText(this.nationalID_IqamaID, nationalID_IqamaID);
+    await this.setText(this.mobileNoField, mobileNumber);
+    await this.clickButton(this.getYourPolicyNowButton);
+  }
+
+  async fillTheEmailField(emailAddress: string) {
+    await this.setText(this.emailInPolicyFlow, emailAddress);
+  }
+  async clickOnAcceptAndProceedButton() {
+    await this.clickButton(this.acceptAndProcceedButton);
   }
 }

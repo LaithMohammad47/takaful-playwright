@@ -64,24 +64,23 @@ export class Premium_calculation extends PageBase {
     await this.clickButton(this.smartInsuranceContainer);
   }
   async Add_AddOns() {
-    await this.addAddOnsSection.waitFor({ state: "visible" });
-    await this.scrollToElement(this.addAddOnsSection);
-    await this.addAddOnsSection.waitFor({ state: "visible" });
-    await this.roadSideAssistancePlusContainer.waitFor({ state: "visible" });
+    await this.waitForSeconds(0.9);
     await this.clickButton(this.roadSideAssistancePlusContainer);
-    await this.waitForSeconds(0.5);
   }
   async seclectAndclickOnAddNewDriver() {
     await this.addNewDriverSection.waitFor({ state: "visible" });
     await this.clickButton(this.addNewDriverSection);
     await this.selectCarButton.waitFor({ state: "visible" });
-    await this.selectCarButton.click({ force: true });
+    // await this.selectCarButton.click({ force: true });
   }
 
   async fillDriverInfo(nationalId_IqamaId: string, AddDriverDOB: string) {
-    await this.scrollToTop();
+    await this.scrollToBottom();
+    await this.clickButton(this.nationalId_IqamaIdField);
     await this.setText(this.nationalId_IqamaIdField, nationalId_IqamaId);
+    await this.clickButton(this.dateOfBirth);
     await this.setText(this.dateOfBirth, AddDriverDOB);
+    await this.waitForSeconds(0.5);
   }
   async clickOnAddDriverButton() {
     await this.clickButton(this.addDriverButton);
@@ -90,7 +89,8 @@ export class Premium_calculation extends PageBase {
   async handlingThePremiumValueForSmartInsurance() {
     const value = await this.getText(this.smartInsurancePremiumValue);
     console.log(value);
-    this.clickOnProceedButton();
+    // await this.clickOnProceedButton();
+    await this.waitForSeconds(0.3);
 
     const value1 = await this.getText(this.roadSideAssistancePlus);
     console.log(value1);

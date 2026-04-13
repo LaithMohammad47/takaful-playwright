@@ -1,5 +1,6 @@
 import { Page } from "@playwright/test";
 import { VerificationCodePage } from "src/Pages/B2C/VerificationCodePage/VerificationCode-Page.js";
+import { healthSMEquotationsFlow } from "src/Pages/Sales-Portal-Pages/Create_quotations/createSMEQuotationsFlow.js";
 import { quotations } from "src/Pages/Sales-Portal-Pages/Create_quotations/quotations.js";
 import { dashboard } from "src/Pages/Sales-Portal-Pages/Dashboard/dashboard.js";
 import { welcomePage } from "src/Pages/Sales-Portal-Pages/onboardingpage/welcomePage.js";
@@ -11,6 +12,7 @@ export class PageManager2 {
   public readonly myhomepage: dashboard;
   public readonly myquotations: quotations;
   public readonly verification_CodePage: VerificationCodePage;
+  public readonly createHealthQuotationsFlow: healthSMEquotationsFlow;
 
   constructor(page: Page) {
     this.page = page;
@@ -18,6 +20,7 @@ export class PageManager2 {
     this.myhomepage = new dashboard(this.page);
     this.myquotations = new quotations(this.page);
     this.verification_CodePage = new VerificationCodePage(this.page);
+    this.createHealthQuotationsFlow = new healthSMEquotationsFlow(this.page);
   }
 
   public static getInstance(page: Page): PageManager2 {
@@ -38,5 +41,8 @@ export class PageManager2 {
   }
   InVerificationCodePage() {
     return this.verification_CodePage;
+  }
+  InSMEhelathCreationFlow() {
+    return this.createHealthQuotationsFlow;
   }
 }

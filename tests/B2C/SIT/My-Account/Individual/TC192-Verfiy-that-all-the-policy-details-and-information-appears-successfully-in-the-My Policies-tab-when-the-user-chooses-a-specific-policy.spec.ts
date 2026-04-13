@@ -65,6 +65,8 @@ test.describe
     });
     await test.step("click on policy details button", async () => {
       await pm.InMyPoliciesPage().clickOnTheFirstPolicyDetailsButton();
+    });
+    await test.step("handling the policy details visibilty", async () => {
       await pm.InMyPoliciesPage().handlingThePolicyDetailsSectionVisibilty();
     });
   });

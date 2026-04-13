@@ -24,12 +24,15 @@ export class Payment_confirmation extends PageBase {
   public readonly ACS_submitButton: Locator;
   public readonly editIconInTheIbanField: Locator;
   public readonly AR_dateInput: Locator;
+  public readonly proceedToPayButton: Locator;
 
   constructor(page: Page) {
     super(page);
     this.editIconInTheIbanField = this.page.locator(
       "(//label[contains(text(),' Please Enter IBAN number ')]//following::button)[1]",
     );
+    this.proceedToPayButton = this.page.locator("//span[text()='Proceed To Payment']");
+
     this.iframeCardDetails = this.page.frameLocator("//iframe[@name = 'card.number']");
     this.iframeForTheCVV = this.page.frameLocator("//iframe[@name='card.cvv']");
 
@@ -61,8 +64,15 @@ export class Payment_confirmation extends PageBase {
     await this.clickButton(this.editIconInTheIbanField);
     await this.setText(this.ibanField, Iban);
   }
+  async fillTheIbanField_INArabic(Iban: string) {
+    //await this.clickButton(this.editIconInTheIbanField);
+    await this.page.locator("//input[@placeholder='رقم الآيبان']").fill(Iban);
+  }
   async clickOnSaveButton() {
     await this.clickButton(this.saveButton);
+  }
+  async clickOnSaveButton_InArabic() {
+    await this.page.locator("//span[text()='حفظ']").click();
   }
   async selectThePaymentMethod() {
     await this.page.waitForTimeout(1000);
@@ -79,7 +89,6 @@ export class Payment_confirmation extends PageBase {
     await this.dateInput.fill(EXPIRYDATE);
     await this.cvvInputField.fill(CVV);
   }
-
   async enterArabicCardDetails(CARDNUM: string, EXPIRYDATE: string, CVV: string) {
     await this.page.waitForTimeout(1000);
     // await this.cardNumberField.waitFor({ state: "visible", timeout: 1 });
@@ -87,9 +96,11 @@ export class Payment_confirmation extends PageBase {
     await this.AR_dateInput.fill(EXPIRYDATE);
     await this.AR_cvvInputField.fill(CVV);
   }
-
   async clickOnPayNowButton() {
     await this.clickButton(this.proceedToPaymentButton);
+  }
+  async clickOnProceedPayButton() {
+    await this.clickButton(this.proceedToPayButton);
   }
   async clickOnArabicPayNowButton() {
     await this.clickButton(this.AR_proceedToPaymentButton);
@@ -100,5 +111,24 @@ export class Payment_confirmation extends PageBase {
   async ACS_clickOnSubmitButton() {
     await this.clickButton(this.ACS_submitButton);
     await this.page.waitForTimeout(8000);
+  }
+
+  async fillingThePaymentFields(cardNum: string, expiryDate: string, cvv: string) {
+    const cardFrame = this.page.frameLocator("#tap-card-iframe");
+    const cardInput = cardFrame.locator("#card_input_mini");
+    const dateInput = cardFrame.locator("#date_input");
+    const cvvInput = cardFrame.locator("#cvv_input");
+    const cardHolderName = cardFrame.locator("#cardHolderName_input");
+
+    const secondFrame = this.page.frameLocator("#challengeFrame");
+    const submitButton = secondFrame.locator("#acssubmit");
+    for (const digit of cardNum) {
+      await cardInput.type(digit, { delay: 100 }); // delay makes it more human-like
+    }
+    await this.setText(dateInput, expiryDate);
+    await this.setText(cvvInput, cvv);
+    await this.setText(cardHolderName, "Automation");
+    await this.clickButton(this.proceedToPayButton);
+    await this.clickButton(submitButton);
   }
 }

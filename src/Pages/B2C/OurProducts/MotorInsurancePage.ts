@@ -128,8 +128,8 @@ export class MotorInsurancePage extends PageBase {
     await this.setText(this.dateOfBirthField, customerDOB);
     await this.setText(this.mobileNumberField, mobileNumber);
     // await this.setText(this.emailAddressField, emailAddress);
-    await this.page.keyboard.press("Tab");
-    await this.clickButton(this.getYourPolicyNow);
+    //await this.page.keyboard.press("Tab");
+    //  await this.clickButton(this.getYourPolicyNow);
     await this.clickButton(this.acceptAndProceedButton);
   }
 
@@ -180,6 +180,7 @@ export class MotorInsurancePage extends PageBase {
   async fillTheNewVehicleForm(sequenceNumber: string, emailAddress: string) {
     await this.setText(this.sequenceNumberFieldFromTheSequenceNumberSection, sequenceNumber);
     await this.setText(this.emailAddressFieldInVechicleSection, emailAddress);
+    await this.waitForSeconds(0.6);
     await this.clickButton(this.proceedButton);
   }
 
@@ -192,7 +193,7 @@ export class MotorInsurancePage extends PageBase {
     await this.setText(this.sellerNationalID_IQAMAID, nationalID_IqamaID);
     await this.setText(this.sequenceNumberFieldOwnerShipTransfer, sequenceNumber);
     await this.setText(this.emailAddressOwnerShipTransfer, emailAddress);
-    //await this.page.waitForTimeout(2500);
+    await this.page.waitForTimeout(2500);
     await this.clickButton(this.proceedButton);
   }
 

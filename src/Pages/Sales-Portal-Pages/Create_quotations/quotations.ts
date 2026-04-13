@@ -1,5 +1,6 @@
 import { expect, Locator, Page } from "@playwright/test";
 import { PageBase } from "src/Base-Methods/PageBase.js";
+import fs from "fs";
 
 export class quotations extends PageBase {
   public readonly smeOption: Locator;
@@ -57,15 +58,38 @@ export class quotations extends PageBase {
   public readonly actionsButton: Locator;
   public readonly editQuote: Locator;
   public readonly refrenceID: Locator;
+  public readonly refrence_ID: Locator;
   public readonly submitButtonInTheOtpSection: Locator;
   public readonly acceptButton: Locator;
   public readonly continueToMQ: Locator;
   public readonly alrajhiMultiAssestBalancedFundField: Locator;
   public readonly openCalendarButton: Locator;
   public readonly generateProposalButton: Locator;
+  public readonly healthButton: Locator;
+  public readonly healthType: Locator;
+  public readonly DH_option: Locator;
+  public readonly nationalID_IqamaNumber_SponsorDetails: Locator;
+  public readonly emailID_sponsorDetails: Locator;
+  public readonly contactNumber_sponsorDetails: Locator;
+  public readonly verifyButton_sponsorDetails: Locator;
+  public readonly addHelperButton: Locator;
+
   constructor(page: Page) {
     super(page);
-
+    this.addHelperButton = this.page.locator("//span[text()='Add Helper']");
+    this.verifyButton_sponsorDetails = this.page.locator("//span[text()='VERIFY']");
+    this.contactNumber_sponsorDetails = this.page.getByRole("textbox", {
+      name: "Contact Number",
+    });
+    this.emailID_sponsorDetails = this.page.getByRole("textbox", {
+      name: "Email ID",
+    });
+    this.nationalID_IqamaNumber_SponsorDetails = this.page.getByRole("textbox", {
+      name: "National Id/Iqama Number ",
+    });
+    this.DH_option = this.page.locator("//div[text()=' Domestic Helper ']");
+    this.healthButton = this.page.locator("//div[text()=' Health ']");
+    this.healthType = this.page.locator("//label[text()=' Health']");
     this.generateProposalButton = this.page.locator("//span[text()='Generate Proposal']");
     this.openCalendarButton = this.page.locator('//button[@aria-label="Open calendar"]');
     this.alrajhiMultiAssestBalancedFundField = this.page.locator(
@@ -76,6 +100,8 @@ export class quotations extends PageBase {
     this.submitButtonInTheOtpSection = this.page.locator("//span[text()='Submit']");
     this.acceptButton = this.page.locator("//span[text()='Accept']");
     this.refrenceID = this.page.locator("(//div[text()='Reference ID']//following::span[3])[1]");
+    this.refrence_ID = this.page.locator("(//tr[@role='row']//td//span)[4]");
+
     this.editQuote = this.page.locator("//span[text()=' Edit Quote ']");
     this.actionsButton = this.page.locator("(//div[text()='Action']//following::img[1])[1]");
     this.draftButton = this.page.locator("//label[text()=' Draft']");
@@ -100,7 +126,7 @@ export class quotations extends PageBase {
     this.weight_CM = this.page.locator('//input[@data-placeholder="Weight (KG)"]');
     this.birthCountry = this.page.getByRole("combobox", { name: "Birth Country" });
     this.OtherNationality = this.page.getByRole("combobox", { name: "Other Nationality" });
-    this.Occupation = this.page.getByRole("combobox", { name: "Occupation" });
+    this.Occupation = this.page.getByRole("combobox", { name: "Occupation" }).nth(0);
 
     this.birthPlace = this.page.locator('//input[@data-placeholder="Birth Place"]');
     this.numberOfFamilyMembers = this.page.locator(
@@ -161,11 +187,42 @@ export class quotations extends PageBase {
     this.fileInput = this.page.locator('input[type="file"][name="myfile"]');
   }
 
+  async fillHelperDetails(iqamaValue: string) {
+    await this.setText(this.nationalID_IqamaNumbe, iqamaValue);
+    await this.page.keyboard.press("Tab");
+    await this.page.keyboard.type("01-04-1999");
+    await this.setText(this.contactNumber_sponsorDetails, "500000000");
+    await this.page.keyboard.press("Tab");
+    await this.page.keyboard.press("ArrowDown");
+    await this.clickButton(this.verifyButton);
+  }
+  async clickOnAddHelperButton() {
+    await this.clickElement(this.addHelperButton);
+  }
+  async handlingTheSponsorDetailsSection(nationalIdVALUE: string) {
+    await this.setText(this.nationalID_IqamaNumber_SponsorDetails, nationalIdVALUE);
+    await this.setText(this.emailID, "Laith.M@alrajhitakaful.com");
+    await this.setText(this.contactNumber_sponsorDetails, "500000000");
+    await this.page.keyboard.press("Tab");
+    await this.page.keyboard.press("Tab");
+    await this.page.keyboard.type("1978", { delay: 100 });
+    await this.page.keyboard.press("Tab");
+    await this.page.keyboard.type("August", { delay: 100 });
+    await this.clickButton(this.verifyButton_sponsorDetails);
+  }
+  async clickOnDH_Option() {
+    await this.clickButton(this.DH_option);
+  }
+  async clickOnHelathOption() {
+    await this.clickButton(this.healthButton);
+  }
+  async clickOnHelathTypeInQuotationsPage() {
+    await this.clickButton(this.healthType);
+  }
   async clickOnGenerateProposalButton() {
     await this.clickButton(this.generateProposalButton);
-    await this.clickButton(this.closeButtonFromTheSendQuoteSummaryButton);
+    //await this.clickButton(this.closeButtonFromTheSendQuoteSummaryButton);
   }
-
   async handlingTheContinueToMQ() {
     await this.navigateToPage("https://uat-sp.alrajhitakaful.com/life-web/home/quote-list");
     await this.clickButton(this.draftButton);
@@ -173,13 +230,19 @@ export class quotations extends PageBase {
     await this.clickButton(this.editQuote);
     await this.clickButton(this.continueToMQ);
   }
-
   async handlingTheEmailOutLook() {
     const valueOfTheRefID = await this.getText(this.refrenceID);
     const acceptFlowURL = `https://uat-sp.alrajhitakaful.com/life-ca/home/otp/${valueOfTheRefID}?lang=en&flow=mdf`;
     await this.navigateToPage(acceptFlowURL);
   }
+  async handlingTheHealthEmailOutLook() {
+    const valueOfTheRefID = await this.getText(this.refrence_ID);
+    const acceptFlowURL = `https://uat-sp.alrajhitakaful.com/health-ca-web/health/${valueOfTheRefID}?lang=en`;
+    await this.waitForSeconds(0.5);
+    await this.navigateToPage(acceptFlowURL);
+  }
   async handlingTheNosOptions() {
+    await this.waitForSeconds(0.9);
     const noButtons = this.page.locator("//span[text()=' No ']");
     const count = await noButtons.count();
     for (let i = 0; i < count; i++) {
@@ -202,7 +265,6 @@ export class quotations extends PageBase {
     const tomorrowXpath = `//div[text()=" ${tomorrowDay} "]`;
     await this.clickButton(this.page.locator(tomorrowXpath));
   }
-
   async clickOnSubmitButton() {
     await this.page.locator(".spin-loader").waitFor({ state: "hidden" });
     await this.clickButton(this.submitButtonInTheOtpSection);
@@ -227,7 +289,6 @@ export class quotations extends PageBase {
     await this.clickButton(this.yesButtonFromTheSendQuoteSummaryButton);
     await this.clickButton(this.closeButtonFromTheSendQuoteSummaryButton);
   }
-
   async clickOnGenerateQuotation() {
     await this.clickButton(this.generateQuotations);
   }
@@ -255,37 +316,33 @@ export class quotations extends PageBase {
     await this.setText(this.birthPlace, "AFGANISTAN");
     await this.setText(this.numberOfFamilyMembers, "5");
   }
-
   async fillTheOtherDetails() {
     await this.clickButton(this.OtherNationality);
     await this.OtherNationality.pressSequentially("AFGANISTAN");
 
     await this.clickButton(this.Occupation);
     await this.Occupation.pressSequentially("Abattoir Inspector");
-  }
 
+    await this.page.keyboard.press("Tab");
+    await this.page.keyboard.press("ArrowDown");
+  }
   private async clickElement(locator: Locator) {
     await this.clickButton(locator);
   }
-
   private async fillField(locator: Locator, value: string) {
     await this.setText(locator, value);
   }
-
   private async assertVisible(...locators: Locator[]) {
     for (const locator of locators) {
       await expect(locator).toBeVisible({ timeout: 10000 });
     }
   }
-
   async fillTheCRfield(CR: string) {
     await this.fillField(this.crField, CR);
   }
-
   async clickOnLifeButton() {
     await this.clickButton(this.lifeButton);
   }
-
   async checkThePlansCoverage() {
     await this.assertVisible(
       this.smartInsuranceInfoPlanTitle,
@@ -305,7 +362,6 @@ export class quotations extends PageBase {
 
     await this.page.locator("(//span[text()='Select'])[1]").click();
   }
-
   async fillTheCustomerInformationUpdateMethod(
     nationalID: string,
     emailID: string,
@@ -323,7 +379,6 @@ export class quotations extends PageBase {
 
     await this.setText(this.birthMonth, birthMonth);
   }
-
   async clickOnSME() {
     await this.clickElement(this.smeOption);
   }
@@ -336,7 +391,6 @@ export class quotations extends PageBase {
   async clickOnClassOfBusinessMotorType() {
     await this.clickElement(this.motorBusinessOption);
   }
-
   async fillCustomerInformation(
     nationalID_IqamaID: string,
     emailAddress: string,
@@ -359,7 +413,6 @@ export class quotations extends PageBase {
     }
     await this.clickElement(this.verifyButton);
   }
-
   async fillSMECustomerInformation(emailAddress: string, mobileNumber: string, vat: string) {
     await this.fillField(this.emailID, emailAddress);
     await this.mobile.focus();
@@ -367,7 +420,6 @@ export class quotations extends PageBase {
     await this.fillField(this.vatField, vat);
     await this.clickElement(this.verifyButton);
   }
-
   async getTomorrowsDate(): Promise<string> {
     const date = new Date();
     date.setDate(date.getDate() + 1);
@@ -376,14 +428,22 @@ export class quotations extends PageBase {
     const year = date.getFullYear();
     return `${day}/${month}/${year}`;
   }
+  getTomorrowsAriaLabel(): string {
+    const date = new Date();
+    date.setDate(date.getDate() + 1);
 
+    const day = date.getDate(); // no padStart → "9" not "09"
+    const month = date.toLocaleString("en-US", { month: "long" }); // April
+    const year = date.getFullYear();
+
+    return `${day} ${month} ${year}`;
+  }
   async fillPolicyStartDate() {
     await this.scrollToElement(this.policyStartDate);
     await this.policyStartDate.focus();
     await this.fillField(this.policyStartDate, await this.getTomorrowsDate());
     await this.policyStartDate.press("Escape");
   }
-
   async clickOnNextButton() {
     await this.clickElement(this.nextButton);
   }
@@ -402,7 +462,6 @@ export class quotations extends PageBase {
   async clickOnInfoPlans() {
     await this.clickElement(this.infoButton);
   }
-
   async clickOnSummaryCheckBox() {
     await this.summaryCheckBox.scrollIntoViewIfNeeded();
     const box = await this.summaryCheckBox.boundingBox();
@@ -412,12 +471,106 @@ export class quotations extends PageBase {
       force: true,
     });
   }
-
   async clickOnContinueButton() {
     await this.clickElement(this.continueButton);
   }
-
   async clickOnVerifyButton() {
     await this.clickButton(this.verifyButton);
+  }
+
+  async handlingTheAddPayerDetails(valueNationalID: string) {
+    const page = this.page;
+
+    // Open Add Payer section
+    await page.locator("//span[text()='Is Payer different than Policy Holder?']").click();
+    await page.locator("//span[text()=' Add Payer']").click();
+    await this.waitForSeconds(0.2);
+
+    // Fill National ID
+    const nationalIdInput = page.locator("(//input[@data-placeholder='National Id'])[2]");
+    await nationalIdInput.fill(valueNationalID);
+
+    // Select Gregorian date and fill birthdate
+    await page
+      .locator("(//span[text()='Add Payer Details']//following::span[text()='Gregorian'])[1]")
+      .click();
+    await page.keyboard.press("Tab");
+    await page.keyboard.type("1961");
+    await page.keyboard.press("Tab");
+    await page.keyboard.type("December");
+    await this.waitForSeconds(0.2);
+
+    // Verify
+    await page.keyboard.press("Tab");
+    await page.locator("(//span[text()='Verify'])[2]").click();
+    await this.waitForSeconds(1);
+
+    // Fill Birth Country
+    const birthCountryInput = page.locator(
+      "(//mat-label[text()='Birth Country']//preceding::input[1])[2]",
+    );
+    await birthCountryInput.click();
+    await birthCountryInput.pressSequentially("AFGANISTAN");
+    await this.waitForSeconds(0.2);
+
+    // Fill contact info
+    const fillByTab = async (text: string) => {
+      await page.keyboard.press("Tab");
+      await page.keyboard.type(text);
+    };
+
+    await fillByTab("555555555"); // Phone
+    await fillByTab("Laith.M@alrajhitakaful.com"); // Email
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("ArrowDown");
+
+    // Fill Birth Place and Occupation
+    await page
+      .locator("(//mat-label[text()='Birth Place']//preceding::input[1])[2]")
+      .fill("JORDAN");
+    const occupationInput = page.locator(
+      "(//mat-label[text()='Occupation']//preceding::input[1])[2]",
+    );
+    await occupationInput.click();
+    await occupationInput.fill("Abattoir Inspector");
+    await page.keyboard.press("Tab");
+
+    // Fill ID Expiry Date
+    const idExpiryInput = page.locator(
+      "(//mat-label[text()='ID Expiry Date']//preceding::input[1])[2]",
+    );
+    await idExpiryInput.click();
+    const ariaLabel = this.getTomorrowsAriaLabel();
+    await page.locator(`//button[@aria-label='${ariaLabel}']`).click();
+
+    // Next
+    await page.locator("(//span[text()='Next'])[2]").click();
+
+    // Upload Relationship Document
+    const filePath =
+      "C:\\Users\\laith.mohammad\\OneDrive - Ejada Systems Company\\Desktop\\123.png";
+    const dropZone = page.locator(
+      "(//div[text()=' to Upload Relationship Document ']//preceding::div[3])[1]",
+    );
+    const buffer = fs.readFileSync(filePath);
+
+    const dataTransfer = await page.evaluateHandle(
+      (fileData) => {
+        const dt = new DataTransfer();
+        const file = new File([new Uint8Array(fileData.buffer)], fileData.name, {
+          type: "image/png",
+        });
+        dt.items.add(file);
+        return dt;
+      },
+      { buffer, name: "123.png" },
+    );
+
+    await dropZone.dispatchEvent("drop", { dataTransfer });
+
+    // Save
+    await page.locator("//span[text()='Save']").click();
   }
 }

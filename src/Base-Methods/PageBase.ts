@@ -43,7 +43,7 @@ export class PageBase {
    * @param element - Web element selector that code should wait for
    */
   async waitUntilVisibilityOfElement(element: Locator) {
-    await element.waitFor({ state: "visible", timeout: 120000 });
+    await element.waitFor({ state: "visible" });
   }
 
   /**
@@ -82,10 +82,10 @@ export class PageBase {
    */
   async clickButton(button: Locator) {
     await this.waitUntilVisibilityOfElement(button);
-    await button.waitFor({ state: "attached", timeout: 5000 });
-    await button.waitFor({ state: "visible", timeout: 5000 });
-    //await button.scrollIntoViewIfNeeded();
-    await button.click();
+    //await button.waitFor({ state: "attached", timeout: 5000 });
+    // await button.waitFor({ state: "visible", timeout: 5000 });
+    // await button.scrollIntoViewIfNeeded();
+    await button.click({ timeout: 150000 });
   }
 
   /**
@@ -118,7 +118,7 @@ export class PageBase {
    */
   async selectOptionFromDDL(list: Locator, option: string | number) {
     // Wait for the dropdown to be visible
-    this.waitUntilVisibilityOfElement(list);
+    await this.waitUntilVisibilityOfElement(list);
 
     if (typeof option === "string") {
       await list.selectOption({ label: option.trim() });
@@ -133,7 +133,7 @@ export class PageBase {
       }
       await list.selectOption(value);
     }
-    this.waitForSeconds(2);
+    await this.waitForSeconds(0.01);
   }
 
   /**

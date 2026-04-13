@@ -36,7 +36,7 @@ test.describe
   const cardInfo = cardDetails[0];
   test.beforeAll(async () => {
     await test.step("Launch the URL", async () => {
-      const result = await openBrowser("edge", JsonReader.getEnv("uat1").baseUrl);
+      const result = await openBrowser("edge", JsonReader.getEnv("uat2").baseUrl);
       browser = result.browser;
       page = result.page;
       pm = PageManager.getInstance(page);

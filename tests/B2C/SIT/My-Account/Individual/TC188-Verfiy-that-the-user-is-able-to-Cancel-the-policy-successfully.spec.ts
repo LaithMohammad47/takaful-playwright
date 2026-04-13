@@ -20,11 +20,11 @@ test.describe
       AddDriverDOB: string;
     }>
   >("test-data/MotorData.json");
-  const user = users[0];
+  const user = users[1];
 
   test.beforeAll(async () => {
     await test.step("Launch the URL", async () => {
-      const result = await openBrowser("edge", JsonReader.getEnv("uat1").baseUrl);
+      const result = await openBrowser("edge", JsonReader.getEnv("uat2").baseUrl);
       browser = result.browser;
       page = result.page;
       pm = PageManager.getInstance(page);
@@ -60,8 +60,17 @@ test.describe
   });
 
   test("Handling My-Policies Page", async () => {
+    await test.step("click on motor  button", async () => {
+      await pm.InMyPoliciesPage().clickOnMotorType();
+    });
     await test.step("click on policy details button", async () => {
       await pm.InMyPoliciesPage().clickOnTheFirstPolicyDetailsButton();
+    });
+    await test.step("click on cancel button", async () => {
+      await pm.InMyPoliciesPage().clickingOnCancelButton();
+    });
+    await test.step("handling the cancelation action", async () => {
+      await pm.InMyPoliciesPage().handlingTheCancelAction();
     });
   });
   test.afterAll(async () => {

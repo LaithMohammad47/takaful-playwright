@@ -3,7 +3,7 @@ import { PageManager } from "src/Page-Manager/PageManager.js";
 import { JsonReader } from "utils/JsonReader.js";
 import { openBrowser } from "tests/Keywords.js";
 
-test.describe.serial("@TC17 @Regression @Health Guest User : Create a VVE policy", () => {
+test.describe.serial("@TC17 @Regression Guest User : Create a VVE policy", () => {
   let page: Page;
   let pm: PageManager;
   let browser: Browser;

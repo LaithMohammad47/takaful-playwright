@@ -26,5 +26,29 @@
     "driverDOB": "10-05-1984",
     "manufactureYEAR": "2021",
     "CustomNumber": "1020364518"
+  },
+  {
+    "CR": "7010912363",
+    "NationalIdIqamaNumber": "1043224003",
+    "emailAddress": "Laith.M@alrajhitakaful.com",
+    "mobileNumber": "549384636",
+    "VAT": "333333333333333",
+    "sequenceNumber": "783444181",
+    "driverNationalID": "1022852311",
+    "driverDOB": "10-05-1984",
+    "manufactureYEAR": "2021",
+    "CustomNumber": "1020364518"
+  },
+  {
+    "CR": "7043041149",
+    "NationalIdIqamaNumber": "1085123907",
+    "emailAddress": "Laith.M@alrajhitakaful.com",
+    "mobileNumber": "555503373",
+    "VAT": "333333333333333",
+    "sequenceNumber": "783444181",
+    "driverNationalID": "1022852311",
+    "driverDOB": "10-05-1984",
+    "manufactureYEAR": "2021",
+    "CustomNumber": "1020364518"
   }
 ]

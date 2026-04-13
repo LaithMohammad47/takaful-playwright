@@ -33,7 +33,7 @@ test.describe
       const result = await openBrowser("chromium", JsonReader.getEnv("uat").baseUrl);
       browser = result.browser;
       page = result.page;
-      pm = PageManager2.getInstance(page);
+      pm = new PageManager2(page);
     });
   });
   test("Login Actions", async () => {

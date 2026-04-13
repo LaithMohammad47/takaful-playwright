@@ -28,12 +28,24 @@ test.describe
   >("test-data/salesPortalAgentData.json");
   const users_sales = customerInfo[0];
 
+  const userss = JsonReader.getData<
+    Array<{
+      nationalID_IqamaID: string;
+      customerDOB: string;
+      mobileNumber: string;
+      emailAddress: string;
+      sequenceNumber: string;
+      AddDriverDOB: string;
+    }>
+  >("test-data/MotorData.json");
+  const usermotor = userss[6];
+
   test.beforeAll(async () => {
     await test.step("Launch the URL", async () => {
       const result = await openBrowser("chromium", JsonReader.getEnv("uat").baseUrl);
       browser = result.browser;
       page = result.page;
-      pm = PageManager2.getInstance(page);
+      pm = new PageManager2(page);
     });
   });
   test("Login Actions", async () => {
@@ -134,7 +146,9 @@ test.describe
     await test.step("Fill the other details", async () => {
       await pm.inQuotationsPage().fillTheOtherDetails();
     });
-
+    await test.step("handling the Add Payer Details", async () => {
+      await pm.inQuotationsPage().handlingTheAddPayerDetails(usermotor.nationalID_IqamaID);
+    });
     await test.step("Click on the Next button", async () => {
       await pm.inQuotationsPage().clickOnNextButton();
     });
@@ -218,7 +232,9 @@ test.describe
   });
 
   test.afterAll(async () => {
-    await browser.close();
+    if (browser) {
+      await browser.close(); // Safe automatic close
+    }
     await delay(5000);
   });
 });

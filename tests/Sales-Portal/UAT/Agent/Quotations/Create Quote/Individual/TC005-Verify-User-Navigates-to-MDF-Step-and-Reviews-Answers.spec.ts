@@ -33,7 +33,7 @@ test.describe
       const result = await openBrowser("chromium", JsonReader.getEnv("uat").baseUrl);
       browser = result.browser;
       page = result.page;
-      pm = PageManager2.getInstance(page);
+      pm = new PageManager2(page);
     });
   });
   test("Login Actions", async () => {
@@ -193,6 +193,7 @@ test.describe
       await page.waitForTimeout(2000);
       await pm.inQuotationsPage().clickOnSubmitButton();
       await page.waitForTimeout(2000);
+      await pm.inQuotationsPage().waitForSeconds(0.6);
       await pm.inQuotationsPage().handlingTheNosOptions();
     });
   });
@@ -204,7 +205,9 @@ test.describe
   });
 
   test.afterAll(async () => {
-    await browser.close();
+    if (browser) {
+      await browser.close(); // Safe automatic close
+    }
     await delay(5000);
   });
 });

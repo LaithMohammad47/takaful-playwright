@@ -22,11 +22,11 @@ test.describe
       manufactureYEAR: string;
     }>
   >("test-data/SmeData.json");
-  const user = users[0];
+  const user = users[3];
 
   test.beforeAll(async () => {
     await test.step("Launch the URL", async () => {
-      const result = await openBrowser("edge", JsonReader.getEnv("uat1").baseUrl);
+      const result = await openBrowser("edge", JsonReader.getEnv("uat2").baseUrl);
       browser = result.browser;
       page = result.page;
       pm = PageManager.getInstance(page);
@@ -79,7 +79,7 @@ test.describe
     });
 
     await test.step("Wait briefly before adding add-ons", async () => {
-      await pm.InMySMEPoliciesPage().waitForSeconds(0.5);
+      await pm.InMySMEPoliciesPage().waitForSeconds(2);
     });
 
     await test.step("Validate Add Add-Ons button is visible", async () => {

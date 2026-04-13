@@ -20,9 +20,10 @@ export class MyPoliciesPageForSME extends PageBase {
   public readonly startdate: Locator;
   public readonly expirydate: Locator;
   public readonly noOfMembers: Locator;
-
+  public readonly firstCheckBox: Locator;
   constructor(page: Page) {
     super(page);
+    this.firstCheckBox = this.page.locator("(//input[@id='vehicle'])[2]");
     this.noOfMembers = this.page.locator("//span[text()='No. of Members']/following::span[1]");
     this.expirydate = this.page.locator("//span[text()='Expiry Date']/following::span[1]");
     this.startdate = this.page.locator("//span[text()='Start Date']/following::span[1]");
@@ -46,7 +47,7 @@ export class MyPoliciesPageForSME extends PageBase {
     );
     this.addAddOnsButton = this.page.locator("//span[text()='Add Add-ons']");
     this.anyOptionFromTheAddOns = this.page.locator(
-      "//h2[@class='text-capitalize mt-2 color-main-dark-blue font-size-16 font-weight-600 ng-star-inserted']",
+      "(//h2[text()=' Road Side Assistance Basic  '])[1]",
     );
     this.addDriverButton = this.page.locator("//span[text()='Add Driver']");
     this.downloadButton = this.page.locator("//span[text()='Download']");
@@ -108,11 +109,8 @@ export class MyPoliciesPageForSME extends PageBase {
     await this.waitUntilElementToBeClickable(this.addAddOnsButton);
     await this.clickButton(this.addAddOnsButton);
   }
-  async clickAllAddOns() {
-    const count = await this.anyOptionFromTheAddOns.count();
-    for (let i = 0; i < count; i++) {
-      await this.anyOptionFromTheAddOns.nth(i).click();
-    }
+  async clickAddOns() {
+    await this.anyOptionFromTheAddOns.click();
   }
   async clickOnAddDriverButton() {
     await this.waitUntilElementToBeClickable(this.addDriverButton);
@@ -140,5 +138,11 @@ export class MyPoliciesPageForSME extends PageBase {
       console.log(`The ${field.name} is: ${value}`);
       expect(value).toBeTruthy();
     }
+  }
+  async clickOnProceedButton() {
+    await this.clickButton(this.proceedButton);
+  }
+  async clickOnCheckBox() {
+    await this.clickButton(this.firstCheckBox);
   }
 }
